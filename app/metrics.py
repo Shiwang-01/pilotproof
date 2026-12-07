@@ -4,6 +4,7 @@ Missing data is never treated as zero: when a site's export has gaps, a criterio
 (confirmed .. possible) and the status becomes 'unclear' if the range straddles the threshold."""
 from datetime import date, timedelta
 from statistics import median
+import re
 
 
 def _days(week):
@@ -32,6 +33,9 @@ def usage_rows(sources, pilot=None):
     for s in sources.values():
         if s["kind"] == "csv" and s["rows"] and u["count"] in s["rows"][0] and u["user"] in s["rows"][0] and (u.get("date") or "date") in s["rows"][0]:
             for r in s["rows"]:
+                day = r.get(u.get("date") or "date")
+                if not r.get(u["user"]) or not day or day == (u.get("date") or "date"):
+                    continue
                 n = {**r, "site": r.get(u["site"], r.get("site")) if u["site"] else ALL, "manager": r[u["user"]],
                      "schedules_built": r[u["count"]], "date": r.get(u.get("date") or "date", r.get("date")), "_source": s["id"]}
                 rows[(n["date"], n["manager"])] = n
@@ -60,7 +64,9 @@ def active_weekly(c, pilot, rows, week):
     cov = coverage(pilot, rows, week)
     total = sum(len(m) for m in pilot["sites"].values())
     unknown = [m for s, v in cov.items() if v["missing"] for m in v["unobserved"] if m not in active]
-    confirmed, possible = len(active), len(active) + len(unknown)
+    unseen = max(0, pilot.get("n", total) - total) if ALL in pilot["sites"] else 0
+    total += unseen
+    confirmed, possible = len(active), len(active) + len(unknown) + unseen
     if confirmed >= c["threshold"]:
         status = "met"
     elif possible < c["threshold"]:
@@ -75,7 +81,7 @@ def active_weekly(c, pilot, rows, week):
     return {"status": status, "confirmed": confirmed, "possible": possible, "total": total, "threshold": c["threshold"],
             "active": active, "unknown": unknown, "per_site": per_site,
             "rows": {"source": base, "from": lines[0], "to": lines[-1]} if lines else None,
-            "complete": not unknown}
+            "complete": not unknown and not unseen}
 
 
 def median_below(c, pilot, rows, week):
@@ -115,14 +121,15 @@ def rate(c, pilot, sources, week, prev_week):
     """A result rate from the results export: top ÷ bottom (or top alone), in %, for the rows of that week."""
     cols = c["columns"]
     top, bottom, when = cols.get("top"), cols.get("bottom") or None, cols.get("when")
-    rows = [r for s in sources.values() if s["kind"] == "csv" and s["rows"] and top in s["rows"][0] and when in s["rows"][0]
-            and (not bottom or bottom in s["rows"][0]) for r in s["rows"]]
 
     def value(w):
         if not w:
             return None
         days = set(_days(w))
-        mine = [r for r in rows if r[when] in days]
+        weekly = sources.get(f"results_w{w.get('n')}.csv")
+        candidates = [weekly] if weekly else sources.values()
+        mine = [r for s in candidates if s["kind"] == "csv" for r in s["rows"]
+                if r.get(when) in days and top in r and (not bottom or bottom in r)]
         try:
             t = sum(float(r[top]) for r in mine)
             b = sum(float(r[bottom]) for r in mine) if bottom else len(mine)
@@ -130,14 +137,22 @@ def rate(c, pilot, sources, week, prev_week):
             return None
         if not mine or not b:
             return None
-        return round(t / b * (100 if bottom else 1), 1)
+        return t * (100 if bottom else 1) / b, len(mine)
     cur, prev = value(week), value(prev_week)
+    prev = prev[0] if prev else None
     if cur is None:
         return {"status": "no data", "value": None, "previous": prev, "threshold": c["threshold"]}
-    hit = cur <= c["threshold"] if c["direction"] == "below" else cur >= c["threshold"]
-    lines = sorted(r["_line"] for r in rows if r[when] in set(_days(week)))
-    return {"status": "met" if hit else "not met", "value": cur, "previous": prev, "threshold": c["threshold"],
-            "direction": c["direction"], "rows": len(lines)}
+    cur, count = cur
+    strict = re.search(r"\b(under|below|less than|over|above|more than)\b", c.get("text", ""), re.I)
+    if c["direction"] == "below":
+        hit = cur < c["threshold"] if strict else cur <= c["threshold"]
+    else:
+        hit = cur > c["threshold"] if strict else cur >= c["threshold"]
+    shown = round(cur, 1)
+    if shown == c["threshold"] and cur != c["threshold"]:
+        shown = round(cur, 2)                    # 5.04% must not read as 5.0% next to "Not met"
+    return {"status": "met" if hit else "not met", "value": shown, "previous": prev if prev is None else round(prev, 1), "threshold": c["threshold"],
+            "direction": c["direction"], "rows": count}
 
 
 AGREE = ("i approve", "approved", "we agree", "agreed", "sign off", "signed off", "go ahead with", "budget is confirmed", "you have the budget")
@@ -159,7 +174,9 @@ def approval(c, pilot, sources):
                     continue
                 spoke.append(item)
                 t = ln["text"].lower()
-                if any(w in t for w in words) and not any(w in t for w in NOT_YET):
+                if (any(re.search(r"\b" + re.escape(w) + r"\b", t) for w in words)
+                            and not any(w in t for w in NOT_YET)
+                            and not re.search(r"\b(not|never|no longer|cannot|can[’']t)\b", t)):
                     agreed.append(item)
             elif first in ln["text"]:
                 mentions.append({"source": s["id"], "line": ln["n"], "text": ln["text"]})

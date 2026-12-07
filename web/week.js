@@ -70,7 +70,7 @@ function checkCsv(k, text, name) {
     out.people = new Set(inWeek.map(r => r[col(want.who)])).size;
     out.active = new Set(inWeek.filter(r => +r[col(want.use)] > 0).map(r => r[col(want.who)])).size;
   } else {
-    const inWeek = data.rows.filter(r => r[col(want.when)] === WK.start);
+    const inWeek = data.rows.filter(r => r[col(want.when)] >= WK.start && r[col(want.when)] <= WK.end);
     out.found = inWeek.length; out.outside = data.rows.length - inWeek.length;
   }
   return out;
@@ -254,8 +254,8 @@ function render() {
     P = await r.json();
   } catch { $("#loading").textContent = "This pilot couldn't be found. Go back to your pilots."; return; }
   P.columns = P.columns || {};
-  const weeks = P.weeks.length ? P.weeks : P.planned;
-  N = Math.min(Math.max(+q.get("week") || weeks.filter(w => w.n <= (P.weeks.length + 1)).length || 1, 1), weeks.length);
+  const weeks = P.planned || P.weeks;
+  N = Math.min(Math.max(+q.get("week") || P.weeks.length + 1, 1), weeks.length);
   WK = (P.planned || P.weeks).find(w => w.n === N);
   document.title = `${P.partner}, add week ${N} – PilotProof`;
   renderHead(); render();

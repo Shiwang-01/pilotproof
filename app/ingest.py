@@ -57,7 +57,7 @@ def engine_view(cfg: dict) -> dict:
             c["kind"] = "active_weekly"
         elif c["proof"] == "worked":
             r = cols.get("results")
-            if r and "%" in c["text"]:
+            if r and "%" in c["text"] and not re.search(r"\b(baseline|relative)\b|\bby\s+\d+(?:\.\d+)?\s*%", c["text"], re.I):
                 c.update(kind="rate", columns=r, unit="%", direction="below" if DOWN.search(c["text"]) else "above")
             else:
                 c["kind"] = "unmeasured"
@@ -105,13 +105,21 @@ def _csv_source(path: Path, text: str) -> dict:
 def load_sources(pid: str, include: tuple[str, ...] = ("sources",)) -> dict:
     """include: folders to read. 'sources' is the base export; 'late' or 'uploads' add evidence that arrived later."""
     out = {}
+    cfg = json.loads((pilot_dir(pid) / "pilot.json").read_text(encoding="utf-8"))
     for folder in include:
         for p in sorted((pilot_dir(pid) / folder).glob("*")):
             if p.suffix not in (".txt", ".csv"):
                 continue
             text = p.read_bytes().decode("utf-8")
             parse = _text_source if p.suffix == ".txt" else _csv_source
-            out[p.name] = {**parse(p, text), "folder": folder, "text": text}
+            parsed = parse(p, text)
+            mapping = cfg.get("source_columns", {}).get(p.name)
+            if mapping and parsed["kind"] == "csv":
+                canonical = cfg["columns"][p.name.split("_w")[0]]
+                for row in parsed["rows"]:
+                    values = {canonical[k]: row.get(mapping[k]) for k in mapping if k != "file" and canonical.get(k)}
+                    row.update(values)
+            out[p.name] = {**parsed, "folder": folder, "text": text}
     return out
 
 

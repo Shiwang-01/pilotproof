@@ -82,11 +82,11 @@ def validator(notes):
                 return f"criterion {i}: line {ln} is not in the notes"
             if L[ln].lstrip().startswith("#"):
                 return f"criterion {i}: line {ln} is a header line, cite a spoken line"
-            if not c.get("quote") or _norm(c["quote"]) not in _norm(L[ln]):
+            if not c.get("quote") or c["quote"] not in L[ln]:
                 return f"criterion {i}: quote is not on line {ln} word for word"
             f = c.get("flag")
             if f:
-                if not isinstance(f.get("line"), int) or f["line"] not in L or not f.get("quote") or _norm(f["quote"]) not in _norm(L[f["line"]]):
+                if not isinstance(f.get("line"), int) or f["line"] not in L or not f.get("quote") or L[f["line"]].lstrip().startswith("#") or f["quote"] not in L[f["line"]]:
                     return f"criterion {i}: flag quote is not on its line word for word"
         return None
     return check
@@ -96,27 +96,39 @@ def _offline(notes, info):
     """No model reachable: plain rules, so the founder is never stuck. Fewer, more cautious drafts."""
     out, L = [], numbered(notes)
     n = int(info.get("n") or 0)
-    for i, l in L.items():
-        if l.startswith("#"):
-            continue
+    spoken = {i: l for i, l in L.items() if l.strip() and not l.lstrip().startswith("#")}
+    if not spoken:
+        raise ValueError("Paste at least one spoken line")
+    for i, l in spoken.items():
         t = l.lower()
-        nums = [x for x in numbers_in(l) if 0 < x <= max(n, 1)]
+        numerator = re.search(r"\b(\w+)\s+(?:out of|of)\s+(?:the\s+)?\w+", t)
+        nums = numbers_in(numerator[1]) if numerator else set()
         if n and nums and not any(c["proof"] == "Used" for c in out) and re.search(r"\b(of|out of)\b", t):
             out.append({"proof": "Used", "text": f"At least {{n}} of the {n} {info.get('people') or 'people'} use it every week",
                         "number": int(max(nums)), "number_said": True, "line": i, "quote": l.split(": ", 1)[-1],
                         "meta": "Drafted by rules (no model was reachable). Check the wording.", "flag": None})
-        elif "%" in l and not any(c["proof"] == "Worked" for c in out):
-            pct = next(iter(sorted(x for x in numbers_in(l.split("%")[0][-6:]))), 10)
-            out.append({"proof": "Worked", "text": "The main result number improves by {n}% against the baseline",
-                        "number": pct, "number_said": True, "line": i, "quote": l.split(": ", 1)[-1],
+        elif (goal := re.search(r"\b(?:keep\b.+?\b(?:under|below)\s+(\d+(?:\.\d+)?)\s+a week|cut\b.+?\bby (half))\b", l, re.I)):
+            token = goal.group(1) or goal.group(2)
+            start, end = goal.span(1 if goal.group(1) else 2)
+            phrase = l[goal.start():start] + "{n}" + ("%" if token.lower() == "half" else "") + l[end:goal.end()]
+            out.append({"proof": "Worked", "text": phrase, "number": 50 if token.lower() == "half" else float(token),
+                        "number_said": True, "line": i, "quote": goal.group(), "meta": "Check how this will be measured.", "flag": None})
+        elif (pct_match := re.search(r"(\d+(?:\.\d+)?)%", l)) and not any(c["proof"] == "Worked" for c in out):
+            pct = float(pct_match[1])
+            phrase = (l[:pct_match.start(1)] + "{n}" + l[pct_match.end(1):]).split(": ", 1)[-1]
+            named_goal = bool(re.search(r"\b(keep|target|goal|must|reduce|cut|raise|achieve|under|below|at least)\b", phrase, re.I))
+            if not named_goal:
+                phrase = "Proposed result target: {n}%"
+            out.append({"proof": "Worked", "text": phrase,
+                        "number": pct, "number_said": named_goal, "line": i, "quote": l.split(": ", 1)[-1],
                         "meta": "Drafted by rules (no model was reachable). Name the exact number.", "flag": None})
     buyer = (info.get("buyer") or "").split(" ")[0]
-    bl = next((i for i, l in L.items() if buyer and buyer in l), None)
+    bl = next((i for i, l in spoken.items() if buyer and buyer in l), None)
     out.append({"proof": "Buyer", "text": f"{info.get('buyer') or 'The budget owner'} agrees rollout terms by week {{n}}",
-                "number": int(info.get("weeks") or 6), "number_said": False, "line": bl or next(iter(L)),
-                "quote": (L[bl] if bl else next(iter(L.values()))).split(": ", 1)[-1],
+                "number": int(info.get("weeks") or 6), "number_said": False, "line": bl or next(iter(spoken)),
+                "quote": (L[bl] if bl else next(iter(spoken.values()))).split(": ", 1)[-1],
                 "meta": "Agreement counts only when the budget owner's own call or email shows it.", "flag": None})
-    return {"criteria": out}
+    return {"criteria": out[:4] + out[-1:] if len(out) > 5 else out}
 
 
 def _tidy(s):
@@ -131,9 +143,14 @@ def draft_criteria(notes, info, trace):
         ans = _offline(notes, info)
     crits = []
     for i, c in enumerate(ans["criteria"], 1):
-        said = bool(c.get("number_said")) and float(c["number"]) in numbers_in(numbered(notes)[c["line"]])
-        if c["proof"] == "Buyer" and float(c["number"]) == float(info.get("weeks") or 0):
-            said = True                          # "by week 6" is the pilot's own length, not a guess
+        said = bool(c.get("number_said")) and float(c["number"]) in numbers_in(c["quote"])
+        if c["proof"] == "Used":
+            fraction = re.search(r"\b(\w+)\s+(?:out of|of)\s+(?:the\s+)?\w+", c["quote"], re.I)
+            if fraction:
+                said = float(c["number"]) in numbers_in(fraction[1])
+        if c["proof"] == "Buyer":
+            deadline = re.search(r"\bby week\s+(\w+)", c["quote"], re.I)
+            said = bool(deadline and float(c["number"]) in numbers_in(deadline[1]))
         meta = c.get("meta") or ""
         before, after = _tidy(c["text"]).split("{n}")
         meta = _tidy(meta)
@@ -180,6 +197,11 @@ def create(body):
     if not notes.strip():
         raise ValueError("The kickoff notes are missing")
 
+    for c in crits:
+        line = numbered(notes).get(c.get("line"), "")
+        quote = c.get("quote")
+        if not isinstance(quote, str) or not quote.strip() or line.lstrip().startswith("#") or quote not in line:
+            raise ValueError("Each criterion needs an exact quote from a spoken line")
     base = slug(f"{p['startup']}-{p['partner']}")
     pid, k = base, 2
     while (DATA / pid).exists():
@@ -194,7 +216,7 @@ def create(body):
         num = next((t.get("v") for t in c.get("text", []) if isinstance(t, dict)), None)
         criteria.append({"id": f"c{i}", "proof": c["proof"].lower(), "text": _clean(text, 300), "threshold": num,
                          "source": {"Used": "usage", "Worked": "results", "Buyer": "talk"}[c["proof"]],
-                         "from": {"source": f"call_{today}_kickoff.txt", "line": c.get("line"), "quote": _clean(c.get("quote"), 300)},
+                         "from": {"source": f"call_{today}_kickoff.txt", "line": c.get("line"), "quote": c["quote"]},
                          "meta": _clean(c.get("meta"), 300), "short": _clean(text, 40)})
         if c["proof"] == "Buyer":
             criteria[-1]["kind"] = "approval"

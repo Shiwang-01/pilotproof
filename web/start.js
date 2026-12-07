@@ -70,7 +70,7 @@ function read1() {
 }
 function showDecide() {
   read1();
-  $("#decide").innerHTML = d.start ? `Reviews every Monday from ${day(add(d.start, 7))}. Decision day: <b>${day(d.decide, { weekday: "long", day: "numeric", month: "long" })}</b>.` : "Pick a first day to see the decision day.";
+  $("#decide").innerHTML = d.start ? `Reviews every ${day(d.start, { weekday: "long" })} from ${day(add(d.start, 7))}. Decision day: <b>${day(d.decide, { weekday: "long", day: "numeric", month: "long" })}</b>.` : "Pick a first day to see the decision day.";
 }
 f1.addEventListener("input", e => { e.target.classList.remove("bad"); showDecide(); });
 function check(n) {
@@ -193,8 +193,8 @@ function renderSources() {
 function srcHTML(k, s) {
   const proves = s.crit === true ? "What the customer and the budget owner say" : s.crit.map(critLine).join("; ");
   if (!s.csv) return `<div class="srcbox" data-k="${k}"><div class="st"><h3>${s.title}</h3><span class="tag ok">Kickoff call added</span>
-      <label class="ghost sm" style="margin-left:auto">Add more<input type="file" accept=".txt,.md,.eml" multiple hidden data-talk></label></div>
-      <p class="for">Proves: ${esc(proves)}. Add each new call and email when you run the weekly review.</p>${s.extra ? `<p class="found">Also added: ${s.extra.map(esc).join(", ")}</p>` : ""}</div>`;
+      </div>
+      <p class="for">Proves: ${esc(proves)}. Add each new call and email when you run the weekly review.</p></div>`;
   const tag = s.ok ? `<span class="tag ok">Checked</span>` : s.data ? `<span class="tag">Check the columns</span>` : `<span class="tag">Needs a file</span>`;
   let body = "";
   if (s.data) {
@@ -233,7 +233,6 @@ $("#sources").addEventListener("change", e => {
   const box = e.target.closest(".srcbox"); if (!box) return; const k = box.dataset.k;
   if (e.target.matches("[data-f]")) { sources[k].m[e.target.dataset.f] = e.target.value; sources[k].ok = false; renderSources(); return; }
   const files = [...(e.target.files || [])]; if (!files.length) return;
-  if (e.target.matches("[data-talk]")) { sources[k].extra = (sources[k].extra || []).concat(files.map(f => f.name)); renderSources(); return; }
   const r = new FileReader(); r.onload = () => load(k, String(r.result), files[0].name); r.readAsText(files[0]);
 });
 

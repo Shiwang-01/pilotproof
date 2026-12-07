@@ -69,7 +69,7 @@ def _why(pilot, results, proofs):
         elif p == "approved" and items:
             c, r = items[0]
             out[p] = (f"{c['person']} has not spoken in any call or email yet." if v == "missing"
-                      else f"{c['person']} agreed in writing: \u201c{r['agreed'][0]['text'].split(': ', 1)[-1]}\u201d" if r["status"] == "agreed"
+                      else f"{c['person']} agreed: \u201c{r['agreed'][0]['text'].split(': ', 1)[-1]}\u201d" if r["status"] == "agreed"
                       else f"{c['person']} has spoken, but not agreed to terms.")
     return out
 

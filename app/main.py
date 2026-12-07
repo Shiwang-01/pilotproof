@@ -5,6 +5,7 @@ import io
 import math
 from datetime import date, timedelta
 import hashlib
+import logging
 import json
 import re
 from pathlib import Path
@@ -125,7 +126,11 @@ def seed_signed(pid):
         page = run(pid, n, include=_include(pid, n))
         flags = {f["id"]: {"act": next((a["act"] for a in f["actions"] if a["act"] != "override"), f["actions"][0]["act"]), "reason": w["reason"]}
                  for f in page["flags"]}
-        record = _clean_record(page, {"flags": flags, "decision": w["decision"], "reason": w["reason"], "name": pre["name"]})
+        proposed = {"flags": flags, "decision": w["decision"], "reason": w["reason"], "name": pre["name"]}
+        errors = sign_errors(page, proposed)
+        if errors:
+            raise ValueError(errors)
+        record = _clean_record(page, proposed)
         text = draft.build(page, record)
         store.add_signature(pid, n, "page", record, page, text,
                             fingerprint(pid, {"record": record, "draft": text, "digest": page["digest"]}, page["sources"]))
@@ -136,7 +141,7 @@ def seed_samples():
         try:
             seed_signed(p["id"])
         except Exception:                       # a broken sample must not stop the app
-            pass
+            logging.getLogger(__name__).exception("Could not seed sample %s", p["id"])
 
 
 CODE = {"on track": "o", "unclear": "u", "at risk": "r", "missing": "m"}
@@ -455,7 +460,10 @@ def draft_criteria(body: dict = Body(...)):
     if len(notes) > 40_000:
         raise HTTPException(422, "The notes are too long. Paste one call at a time (up to 40,000 characters).")
     t = Trace()
-    out = setup.draft_criteria(notes, body.get("pilot") or {}, t)
+    try:
+        out = setup.draft_criteria(notes, body.get("pilot") or {}, t)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
     return {**out, "trace": t.events, "summary": t.summary()}
 
 

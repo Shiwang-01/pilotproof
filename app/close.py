@@ -33,7 +33,8 @@ def _word(c, r):
     if c["kind"] == "unmeasured":
         return "warn", "Not measured"
     if c["kind"] == "approval":
-        return {"agreed": ("good", "Agreed in writing"), "no evidence": ("bad", "No agreement")}.get(r["status"], ("warn", "Not agreed yet"))
+        written = any(a["source"].startswith("email_") for a in r.get("agreed", []))
+        return {"agreed": ("good", "Agreed in writing" if written else "Agreed in a call"), "no evidence": ("bad", "No agreement")}.get(r["status"], ("warn", "Not agreed yet"))
     return {"met": ("good", "Met"), "on track": ("good", "On track"), "not met": ("bad", "Not met"), "unclear": ("warn", "Unclear")}.get(r["status"], ("warn", "No data"))
 
 
@@ -115,12 +116,13 @@ def _recommend(pilot, crit):
     unclear = [x for x in measured if x["status"] not in ("met", "on track", "not met")]
     unmeasured = [x for x in crit if x["kind"] == "unmeasured"]
     buyer = next((x for x in crit if x["kind"] == "approval"), None)
-    agreed = not buyer or buyer["status"] == "agreed"
+    has_both = {"used", "worked"} <= {x["proof"] for x in measured}
+    agreed = buyer and buyer["status"] == "agreed" and buyer.get("written", False)
     owner = first(pilot["budget_owner"]["name"])
     said = next((x["claim"] for x in crit if x["claim"] and x["claim"].get("contradicted")), None)
-    weak_said = said and f"{said['who']} said “{said['quote'].rstrip('.')}.” The export for that week disagrees."
+    weak_said = said and f"{said['who']} said “{said['quote']}” The export for that week disagrees."
     lasting = [x for x in missed if x["miss_run"] >= 2]
-    if missed and len(lasting) == len(measured) and any(x["proof"] == "used" for x in lasting):
+    if has_both and missed and len(lasting) == len(measured) and any(x["proof"] == "used" for x in lasting):
         return {"value": "Stop the pilot", "text": "Stop the pilot: usage and every measured result missed their targets for at least the last two weeks.",
                 "weak": weak_said or "The data can't show why people stopped. Ask before you close it for good."}
     if missed or unclear:
@@ -132,13 +134,16 @@ def _recommend(pilot, crit):
             text += f" {owner} agreed in week {buyer['agreed_week']}, " + ("before the numbers dropped." if buyer["agreed_week"] < drop else "the same week the numbers started to drop.")
         return {"value": "Extend the pilot", "text": text,
                 "weak": weak_said or "Extending only helps if something changes. Agree with the champion what will be different."}
+    if not has_both:
+        return {"value": "Extend the pilot", "text": "Usage and results need measured evidence for every target.",
+                "weak": weak_said or "Check which agreed target still needs an export."}
     if not agreed:
         return {"value": "Extend the pilot", "text": f"Extend the pilot: the results held, but {owner} has not agreed in writing.",
-                "weak": f"An extension without a date for {owner}'s sign-off tends to drift. Ask for one."}
+                "weak": weak_said or f"An extension without a date for {owner}'s sign-off tends to drift. Ask for one."}
     text = "Move to a paid rollout: " + ("usage and results held in the last week" if measured else "the agreed results held") + (f", and {owner} agreed in writing." if buyer else ".")
     weak = (f"No export measured {', '.join(_short(x).lower() for x in unmeasured)}. Put a measure for it in the rollout contract."
             if unmeasured else "Every agreed result is proven. The weakest point is whatever the contract adds that the pilot never tested.")
-    return {"value": "Move to a paid rollout", "text": text, "weak": weak}
+    return {"value": "Move to a paid rollout", "text": text, "weak": weak_said or weak}
 
 
 def summary(pid):
@@ -154,14 +159,16 @@ def summary(pid):
         if not rows:
             continue
         tone, word = _word(c, rows[-1])
-        q = _quote(c, pages[-1])
+        claims = [_quote(c, page) for page in reversed(pages) if c["id"] in page["results"]]
+        q = next((claim for claim in claims if claim and claim.get("contradicted")), claims[0])
         miss = 0
         for r in reversed(rows):
             if r["status"] != "not met":
                 break
             miss += 1
         agreed = next((i + 1 for i, r in enumerate(rows) if r["status"] == "agreed"), None)
-        crit.append({"miss_run": miss, "agreed_week": agreed, "weeks": len(rows), "id": c["id"], "proof": c["proof"], "area": AREA[c["proof"]], "kind": c["kind"], "short": _short(c), "text": c["text"],
+        written = any(a["source"].startswith("email_") for a in rows[-1].get("agreed", []))
+        crit.append({"written": written, "miss_run": miss, "agreed_week": agreed, "weeks": len(rows), "id": c["id"], "proof": c["proof"], "area": AREA[c["proof"]], "kind": c["kind"], "short": _short(c), "text": c["text"],
                      "cells": [_cell(c, r) for r in rows], "status": rows[-1]["status"], "tone": tone, "word": word,
                      "line": _line(c, rows, people), "claim": q and {**q, "where": _when(q["source"])}})
     proven = [x for x in crit if x["tone"] == "good"]
@@ -181,16 +188,20 @@ def summary(pid):
     unsigned = [n for n in sigs if not sigs[n]]
     today = date.today().isoformat()
     blocker = None
+    if not signed:
+        blocker = "Sign a week before decision day."
     if unsigned:
         blocker = f"Sign week {unsigned[0]} first."
     elif len(pilot["weeks"]) < total and today < pilot["ends"]:
         blocker = f"Decision day opens after week {total}, or on {pilot['ends']}."
     sig = store.signature(pid, -total, "close")
     ext = None if sig else store.latest(pid, "close")       # an earlier close that extended the pilot
+    if not blocker and ext and signed and max(signed) <= max(ext["page"].get("signed") or [0]):
+        blocker = "Sign a new week after the extension before closing again."
     planned = pilot.get("planned") or pilot["weeks"]
     return {"pilot": {k: pilot.get(k) for k in ("id", "startup", "partner", "product", "champion", "budget_owner", "locked", "ends", "founder", "sample", "status", "outcome")}
                      | {"what": pilot.get("card", {}).get("label", "").replace(" · ", ", ") or pilot.get("product", ""),
-                        "start": planned[0]["start"], "end": pilot["weeks"][-1]["end"]},
+                        "start": planned[0]["start"], "end": pilot["weeks"][-1]["end"] if pilot["weeks"] else planned[0]["end"]},
             "total": total, "reached": len(pilot["weeks"]), "signed": signed, "criteria": crit, "verdict": verdict, "weekly": weekly,
             "recommendation": _recommend(pilot, crit) if crit else None, "choices": CHOICES, "blocker": blocker,
             "closed": sig and {"record": sig["record"], "draft": sig["draft"], "signed_at": sig["signed_at"], "fingerprint": sig["fingerprint"],
