@@ -1,0 +1,9 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 696,
+ "answer": {
+  "analysis": "Sam noted that Dana Okafor, our VP of engineering. She'll want a security review first., leaving 5 weeks remaining in the 6 week pilot. There is currently no evidence regarding the rollout terms agreement as we are in week 1.",
+  "weakest": "Sam mentioned that Dana Okafor, our VP of engineering. She'll want a security review first., which matters because a security review could delay rollout terms beyond week 6."
+ }
+}

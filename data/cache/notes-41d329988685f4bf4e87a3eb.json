@@ -1,0 +1,9 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 878,
+ "answer": {
+  "analysis": "For week 5, 17 of the 24 housekeepers completed rooms in the app, which is below the threshold of 20 and means the status is not met. The data is complete. Over the 5 weeks, the number of confirmed active housekeepers was 22 in week 1, 23 in week 2, 21 in week 3, 20 in week 4, and 17 in week 5.",
+  "weakest": "This data cannot show why housekeepers stopped completing rooms in the app, leaving the underlying cause of the drop unmeasured."
+ }
+}

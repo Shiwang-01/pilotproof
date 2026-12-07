@@ -1,0 +1,9 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "tokens": 1140,
+ "answer": {
+  "analysis": "Only 5 of the 8 doctors used the product weekly, which is below the required 6. Usage fell from 7 doctors in week 1 to 5 in week 2, showing a decline. The data set is complete.",
+  "weakest": "We cannot see why the drop occurred; the data does not capture reasons for doctors’ reduced usage."
+ }
+}

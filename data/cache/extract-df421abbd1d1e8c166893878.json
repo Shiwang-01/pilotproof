@@ -1,0 +1,51 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 1171,
+ "answer": {
+  "claims": [
+   {
+    "source": "call_2026-12-07_kickoff.txt",
+    "line": 7,
+    "quote": "Nine of twelve would be a win.",
+    "criterion": "c1",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-12-07_kickoff.txt",
+    "line": 11,
+    "quote": "about 8% of lines were empty",
+    "criterion": "c2",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-12-07_kickoff.txt",
+    "line": 9,
+    "quote": "it should pay for itself.",
+    "criterion": "c3",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-12-07_kickoff.txt",
+    "line": 13,
+    "quote": "Owen Hale, our finance director. I'd bring him in near the end.",
+    "criterion": "c4",
+    "stance": "context"
+   },
+   {
+    "source": "call_2027-01-15_call-2027-01-15-weekly.txt",
+    "line": 3,
+    "quote": "It's saving us about four thousand pounds a week.",
+    "criterion": "c3",
+    "stance": "supports"
+   },
+   {
+    "source": "email_2027-01-22_email-2027-01-22-owen.txt",
+    "line": 3,
+    "quote": "Approved for all 40 stores",
+    "criterion": "c4",
+    "stance": "supports"
+   }
+  ]
+ }
+}

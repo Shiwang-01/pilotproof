@@ -1,0 +1,9 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 664,
+ "answer": {
+  "analysis": "The share of rooms ready reached 87.0%, which does not meet the threshold of at least 90%. This follows a previous rate of 84.0%, marking a change of 3.0%.",
+  "weakest": "This data cannot show why individual rooms missed the deadline or which shifts experienced the most delays."
+ }
+}

@@ -1,0 +1,134 @@
+{
+  "id": "quillnote-riverside",
+  "sample": true,
+  "industry": "Healthcare",
+  "startup": "Quillnote",
+  "partner": "Riverside Family Practice",
+  "title": "Quillnote at Riverside Family Practice",
+  "summary": "Six-week pilot of AI visit notes for the eight doctors of a two-clinic family practice in Boston.",
+  "card": {
+    "label": "Family practice · AI visit notes",
+    "story": "The medical director says every doctor is on it. The usage data is complete, and it says three of eight.",
+    "teaches": "When praise and complete data disagree, that is a real miss. The agent says so and won't recommend rollout."
+  },
+  "ends": "2027-01-08",
+  "founder": "Maya Chen",
+  "champion": {
+    "name": "Priya Shah",
+    "role": "medical director",
+    "site": "Elm Street"
+  },
+  "budget_owner": {
+    "name": "Tom Reyes",
+    "role": "practice administrator"
+  },
+  "locked": {
+    "date": "2026-11-13",
+    "by": [
+      "Maya Chen",
+      "Priya Shah"
+    ]
+  },
+  "vocab": {
+    "person": "doctor",
+    "people": "doctors",
+    "site": "clinic",
+    "sites": "clinics",
+    "action": "wrote a note"
+  },
+  "usage": {
+    "file": "usage.csv",
+    "user": "doctor",
+    "count": "notes_created",
+    "site": "clinic"
+  },
+  "sites": {
+    "Elm Street": [
+      "dr-1",
+      "dr-2",
+      "dr-3",
+      "dr-4"
+    ],
+    "Harbor": [
+      "dr-5",
+      "dr-6",
+      "dr-7",
+      "dr-8"
+    ]
+  },
+  "closures": [],
+  "weeks": [
+    {
+      "n": 1,
+      "start": "2026-11-16",
+      "end": "2026-11-22"
+    },
+    {
+      "n": 2,
+      "start": "2026-11-23",
+      "end": "2026-11-29"
+    },
+    {
+      "n": 3,
+      "start": "2026-11-30",
+      "end": "2026-12-06"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "c1",
+      "proof": "used",
+      "kind": "active_weekly",
+      "short": "Doctors using it",
+      "text": "At least 6 of the 8 doctors use it every week",
+      "threshold": 6,
+      "keywords": [
+        "everyone's on it",
+        "don't see much of",
+        "gone back to typing"
+      ],
+      "meta": "Active means writing at least one note with it that week. Source: usage export."
+    },
+    {
+      "id": "c2",
+      "proof": "worked",
+      "kind": "median_below",
+      "short": "Time per note",
+      "text": "A visit note takes under 5 minutes to finish",
+      "column": "note_minutes",
+      "threshold": 5,
+      "unit": "min",
+      "keywords": [
+        "minutes per note",
+        "saves me"
+      ],
+      "meta": "Baseline about 12 minutes. Source: in-app timer."
+    },
+    {
+      "id": "c3",
+      "proof": "worked",
+      "kind": "pct_change_below",
+      "short": "After-hours charting",
+      "text": "After-hours charting down 30% against the October baseline",
+      "column": "after_hours",
+      "site_column": "clinic",
+      "baseline": 60.0,
+      "threshold": -30,
+      "keywords": [
+        "after hours",
+        "evenings"
+      ],
+      "meta": "Hours of charting after 6 pm, both clinics. Source: records-system audit log."
+    },
+    {
+      "id": "c4",
+      "proof": "approved",
+      "kind": "approval",
+      "short": "Budget approval",
+      "text": "The practice administrator agrees budget for all doctors by week 6",
+      "person": "Tom Reyes",
+      "due_week": 6,
+      "meta": "Source: calls and email."
+    }
+  ]
+}

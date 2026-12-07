@@ -1,0 +1,99 @@
+/* First page. The one bold element is the Said / Shown stage: speech on paper, data on the instrument panel, the verdict on the seam. */
+:root{--night:#0E1726;--night2:#152139;--display:"Newsreader",Georgia,serif}
+body.site{background:var(--panel)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.links{display:flex;gap:22px;margin-left:16px;font-size:14px}
+.links a{color:var(--muted);text-decoration:none}
+.links a:hover{color:var(--ink)}
+section[id]{scroll-margin-top:72px}
+
+/* hero */
+.intro{padding-top:64px;padding-bottom:36px}
+.hero h1{font:400 64px/1.02 var(--display);letter-spacing:-.025em;max-width:12em}
+.lead{font-size:18.5px;line-height:1.6;color:#3A4553;margin-top:20px;max-width:40em}
+.lead em{font-style:normal;font-weight:600;color:var(--ink)}
+
+.stage{position:relative;border:1px solid var(--rule);border-radius:14px;background:var(--panel);box-shadow:0 1px 2px rgba(22,33,46,.04),0 24px 48px -32px rgba(22,33,46,.35)}
+.tabs{display:flex;border-bottom:1px solid var(--rule)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:12px 20px;border:0;border-right:1px solid var(--rule);background:#FAFBFC;cursor:pointer;text-align:left}
+.tab:first-child{border-top-left-radius:14px}
+.tab:last-child{border-right:0;border-top-right-radius:14px}
+.tab .ind{font-size:12.5px;color:var(--muted)}
+.tab .nm{font-size:15px;font-weight:600;color:var(--muted)}
+.tab:hover .nm{color:var(--ink)}
+.tab[aria-selected=true]{background:var(--panel);box-shadow:inset 0 -2px 0 var(--ink)}
+.tab[aria-selected=true] .nm{color:var(--ink)}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) 0 minmax(0,1fr);min-height:360px}
+.pane{padding:30px 40px 34px;transition:opacity .25s ease}
+.stage.swap .pane{opacity:.35}
+.plabel{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:18px}
+.said-pane{display:flex;flex-direction:column;padding-right:72px}
+.big-quote{margin:0;font:400 34px/1.25 var(--display);letter-spacing:-.01em;color:var(--ink);max-width:16em}
+.big-quote mark{background:none;color:inherit;box-shadow:inset 0 -.38em 0 #FCE6A6}
+.stage[data-tone=bad] .big-quote mark{box-shadow:inset 0 -.38em 0 #F9D0CC}
+.stage[data-tone=good] .big-quote mark{box-shadow:inset 0 -.38em 0 #CDEBD9}
+.cite{margin-top:auto;padding-top:24px;font-size:14px;color:var(--muted)}
+.shown-pane{background:var(--night);color:#D8E2F0;border-bottom-right-radius:14px}
+.shown-pane .plabel{color:#93A3B8}
+.cap{font-size:13.5px;color:#93A3B8;margin:-8px 0 10px}
+.chartbox .uchart{display:block;width:100%;height:auto;max-height:250px}
+.uchart text{font-family:var(--sans)}
+
+.seam{position:relative;z-index:2}
+.verdict{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;background:var(--panel);box-shadow:0 0 0 1px var(--rule),0 6px 16px -6px rgba(14,23,38,.4)}
+.verdict.bad{color:var(--bad)} .verdict.warn{color:var(--warn)} .verdict.good{color:var(--good)}
+.verdict::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:currentColor;vertical-align:1px}
+
+.stage-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 20px;border-top:1px solid var(--rule);background:#FAFBFC;border-radius:0 0 14px 14px}
+.stage-foot p{font-size:14.5px;color:#2B3644;max-width:80ch}
+.stage-foot .who-label{font-size:12.5px;font-weight:600;color:var(--faint);margin-right:10px}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:14px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{display:inline-block;width:14px;height:10px;border-radius:2px}
+.sw.solid{background:var(--ink)}
+.sw.hatch{background:repeating-linear-gradient(45deg,var(--ink) 0 1.5px,transparent 1.5px 4px);box-shadow:inset 0 0 0 1px var(--ink)}
+.sw.target{height:0;border-top:2px dashed var(--warn);border-radius:0}
+
+/* what decides a pilot */
+.band{background:var(--bg);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:72px 0;margin-top:72px}
+.decides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.decides h2{font:400 32px/1.2 var(--display);letter-spacing:-.015em;max-width:18em}
+.three{margin:28px 0 0;display:grid;gap:18px}
+.three dt{font-weight:600}
+.three dd{margin:4px 0 0;color:#3A4553;line-height:1.6;max-width:44ch}
+.tl-figure{margin:0;padding:22px;background:var(--panel);border:1px solid var(--rule);border-radius:12px}
+.tl-figure figcaption{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+
+.section{padding-top:72px;padding-bottom:8px}
+.section h2{font:400 32px/1.2 var(--display);letter-spacing:-.015em}
+.steps3{list-style:none;counter-reset:s;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.steps3 li{counter-increment:s;padding-top:16px;border-top:2px solid var(--ink)}
+.steps3 li::before{content:counter(s);display:block;font-size:13px;font-weight:600;color:var(--faint);margin-bottom:8px}
+.steps3 h3{font-size:17px}
+.steps3 p{margin-top:8px;color:#3A4553;line-height:1.6}
+.safe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px;margin:26px 0 0}
+.safe dt{font-weight:600;font-size:15.5px}
+.safe dd{margin:6px 0 0;color:#3A4553;line-height:1.6;font-size:14.5px}
+body.site .foot{margin-top:72px;padding:24px 32px;border-top:1px solid var(--rule)}
+
+@media (max-width:1000px){
+  .links{display:none}
+  .wrap{padding:0 16px}
+  .intro{padding-top:36px;padding-bottom:24px}
+  .hero h1{font-size:42px}
+  .tab{padding:10px 12px}
+  .tab .ind{display:none}
+  .split{grid-template-columns:1fr;min-height:0}
+  .seam{height:0}
+  .verdict{left:50%}
+  .pane{padding:22px 20px 26px}
+  .said-pane{padding-bottom:34px}
+  .shown-pane{padding-top:34px;border-radius:0}
+  .big-quote{font-size:26px}
+  .stage-foot{flex-direction:column;align-items:flex-start}
+  .decides{grid-template-columns:1fr;gap:28px}
+  .steps3,.safe{grid-template-columns:1fr;gap:24px}
+  .band{padding:48px 0;margin-top:48px}
+}
+@media (prefers-reduced-motion:reduce){.pane{transition:none}}

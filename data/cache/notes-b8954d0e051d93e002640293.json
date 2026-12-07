@@ -1,0 +1,9 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 1025,
+ "answer": {
+  "analysis": "Priya said that \"Everyone's on it now,\" but out of 8 doctors, 3 confirmed active doctors used it during week 3, with 3 possible active doctors. Confirmed active doctors dropped from 7 in week 1 to 5 in week 2 and 3 in week 3. Elm Street had 3 of 4 active doctors, while Harbor had 0 of 4 active doctors.",
+  "weakest": "Ben Carter stated, \"Most of us at Harbor have gone back to typing until that's fixed.\", which matters because it shows technical issues are driving users away at Harbor. Additionally, Priya noted that \"Harbor I don't see much of, honestly.\""
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 822,
+ "answer": {
+  "claims": [
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 6,
+    "quote": "Would under four hours be a fair target?",
+    "criterion": "c2",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 9,
+    "quote": "Eight of twelve.",
+    "criterion": "c1",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 11,
+    "quote": "Twenty percent fewer would justify the cost.",
+    "criterion": "c3",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 13,
+    "quote": "Dana Okafor, our VP of engineering.",
+    "criterion": "c4",
+    "stance": "context"
+   }
+  ]
+ }
+}

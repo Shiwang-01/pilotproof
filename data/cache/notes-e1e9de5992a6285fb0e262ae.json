@@ -1,0 +1,9 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 634,
+ "answer": {
+  "analysis": "During week 2, the median schedule time for the 5 managers was 16.0 min, missing the threshold of 15 min. This value represents this week's median in min.",
+  "weakest": "This data cannot show why the median schedule time remained above the threshold."
+ }
+}

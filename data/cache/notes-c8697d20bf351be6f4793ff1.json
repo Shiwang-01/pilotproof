@@ -1,0 +1,9 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "tokens": 828,
+ "answer": {
+  "analysis": "There is no evidence that Tom Reyes, the practice administrator, has agreed the budget for all doctors. Only week 1 data is available, leaving five weeks without any confirmation of budget agreement.",
+  "weakest": "The data set contains no evidence of budget agreement at any point, so the criterion cannot be assessed."
+ }
+}

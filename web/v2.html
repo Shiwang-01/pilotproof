@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PilotProof: did the pilot work?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,700;0,6..72,800;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/v2.css?v=23">
+</head>
+<body>
+
+<header class="bar">
+  <a class="logo" href="/"><span class="mark"></span>PilotProof</a>
+  <nav><a href="#story">The problem</a><a href="#week">The product</a><a href="#rail">Your pilots</a><a href="/pilots.html">Open the app</a></nav>
+  <a class="cta" href="/review.html?pilot=maison-lumiere">Open a review</a>
+</header>
+
+<main>
+  <!-- 1. questions + evidence -->
+  <section class="hero" id="hero">
+    <div class="evidence-field" id="field" aria-hidden="true">
+      <article class="obj notes" data-depth="0.9" style="--x:6%;--y:16%;--r:-7deg">
+        <div class="paper-head"><b>Call notes</b><span>Wed 3 Dec</span></div>
+        <p><b>Léa:</b> Honestly, <mark>the whole team loves it</mark>, nobody wants to go back to the spreadsheet.</p>
+        <p><b>Léa:</b> One of the Part-Dieu managers was off sick most of the week.</p>
+      </article>
+      <article class="obj receipt" data-depth="1.3" style="--x:76%;--y:10%;--r:6deg">
+        <div class="paper-head mono">usage.csv</div>
+        <pre class="mono">week  site         active
+W1    Croix-Rousse  2/2
+W1    Part-Dieu     2/2
+W2    Croix-Rousse  2/2
+W3    Croix-Rousse  1/2  <i>gap</i>
+W3    Part-Dieu     1/2
+W3    Confluence    1/2</pre>
+      </article>
+      <article class="obj email" data-depth="0.6" style="--x:3%;--y:64%;--r:4deg">
+        <div class="paper-head"><b>Re: after the pilot</b></div>
+        <p class="meta">From Léa Martin to Shiwang</p>
+        <p>Marc is in Paris until mid-December. Can we talk rollout after that?</p>
+      </article>
+      <article class="obj sticky" data-depth="1.6" style="--x:80%;--y:62%;--r:-5deg">
+        <p>Decision meeting<br><b>Thu 8 Jan</b></p>
+      </article>
+      <article class="obj chartcard" data-depth="1.1" style="--x:64%;--y:72%;--r:-3deg">
+        <div class="paper-head">Active managers</div>
+        <div class="mini"><i style="--h:100%"></i><i style="--h:83%"></i><i class="gap" style="--h:50%;--p:66.7%"></i></div>
+      </article>
+    </div>
+
+    <div class="questions">
+      <p class="kicker-top">For founders running a pilot with a customer</p>
+      <h1 class="q" id="q">
+        <span data-i="0">Did they use it?</span>
+        <span data-i="1">Did it work?</span>
+        <span data-i="2">Will the buyer sign?</span>
+      </h1>
+      <p class="lead">PilotProof reads the week's calls, emails and exports, checks what your design partner <em>says</em> against what the data <em>shows</em>, and hands you the call to sign.</p>
+      <div class="hero-cta"><a class="cta big" href="#story">See how it works</a><span class="note">Four sample pilots. No sign-up.</span></div>
+    </div>
+  </section>
+
+  <!-- the problem, readable at a glance -->
+  <section class="problem" id="story" aria-labelledby="story-h">
+    <h2 id="story-h" class="sec-h">Customers are polite. Data isn’t.</h2>
+    <p class="sec-sub">A pilot is a free trial with one customer, usually six weeks, that should end in a paid rollout. Most stall, and the founder is the last to know.</p>
+    <ol class="strip" id="strip">
+      <li class="card">
+        <span class="when">Week 1, on the call</span>
+        <p class="said">“The whole team loves it.”</p>
+        <span class="who">Head chef, Maison Lumière</span>
+      </li>
+      <li class="card">
+        <span class="when">Week 3, in the export</span>
+        <p class="big">3 <small>of 6</small></p>
+        <span class="who">managers actually use it</span>
+      </li>
+      <li class="card late-card">
+        <span class="when">Week 6, the decision meeting</span>
+        <p class="said">“We’re not ready to roll out.”</p>
+        <span class="mini-stamp bad">Pilot lost</span>
+      </li>
+      <li class="card fix-card">
+        <span class="when">With PilotProof</span>
+        <p class="said">Caught in week 3, with three weeks left to fix it.</p>
+        <span class="who">Every claim checked against the data, every week</span>
+      </li>
+    </ol>
+  </section>
+
+    <section class="product" id="week" aria-labelledby="week-h">
+    <h2 id="week-h" class="sec-h">Every Monday, one review per pilot.</h2>
+    <p class="sec-sub">Add the week’s calls, emails and exports. The agent checks every claim against the data and lays it out for you. You make the call and sign it.</p>
+
+    <div class="inputs" aria-label="What goes in">
+      <span class="in-label">What goes in</span>
+      <span class="chip-in">Call notes</span><span class="chip-in">Emails</span><span class="chip-in mono">usage.csv</span><span class="chip-in mono">payroll.csv</span><span class="chip-in">The criteria you agreed</span>
+      <span class="in-arrow" aria-hidden="true"></span>
+    </div>
+
+    <div class="devices" id="devices">
+      <div class="laptop" id="laptop">
+        <div class="lid">
+          <span class="cam" aria-hidden="true"></span>
+          <div class="screen" id="screen">
+            <div class="cam-rig" id="rig">
+              <iframe id="app" title="The PilotProof review screen for Relève at Maison Lumière, week 3" src="/review.html?pilot=maison-lumiere" tabindex="-1" loading="lazy"></iframe>
+              <span class="pin" data-step="0" style="left:34px;top:346px">1</span>
+              <span class="pin" data-step="1" style="left:34px;top:690px">2</span>
+              <span class="pin" data-step="2" style="left:34px;top:1934px">3</span>
+            </div>
+          </div>
+        </div>
+        <div class="base" aria-hidden="true"><span></span></div>
+      </div>
+
+    </div>
+
+    <ol class="tour" id="tour">
+      <li data-step="0"><span class="tn">1</span><div><b>What you agreed, checked every week</b><p>Used, Worked, Buyer: each marked on track, unclear or at risk, every week, from the exports.</p></div></li>
+      <li data-step="1"><span class="tn">2</span><div><b>What they said, next to what the data shows</b><p>The exact quote on one side, the usage on the other. Missing days show as a range, never a zero.</p></div></li>
+      <li data-step="2"><span class="tn">3</span><div><b>You decide and sign</b><p>The agent recommends. You choose, write why, and sign. Nothing reaches your customer until you do.</p></div></li>
+    </ol>
+    <p class="try"><a class="cta big" href="/review.html?pilot=maison-lumiere">Open this review yourself</a></p>
+  </section>
+
+  <!-- 4. the rail -->
+  <section class="rail-sec" id="rail" aria-labelledby="rail-h">
+    <div class="rail-head">
+      <h2 id="rail-h">Every pilot you run, on one rail.</h2>
+      <p>Each tag is a live review. The stamp is the agent’s read; the decision is yours.</p>
+    </div>
+    <div class="rail-wrap">
+      <div class="rail-bar" aria-hidden="true"></div>
+      <div class="tags" id="tags"></div>
+    </div>
+    <p class="try rail-acts"><a class="cta big" href="/pilots.html">See all pilots</a><a class="cta big ghost" href="/start.html">Start a pilot</a></p>
+  </section>
+
+  <section class="rules" aria-labelledby="rules-h">
+    <h2 id="rules-h">House rules</h2>
+    <ol>
+      <li><b>Numbers come from code.</b> The model finds quotes and drafts notes. Any number it writes that the data doesn’t contain is thrown out.</li>
+      <li><b>Missing data is a range.</b> Never a zero, never a guess.</li>
+      <li><b>Quotes are exact.</b> Every one opens the line it came from.</li>
+      <li><b>You sign, it never sends.</b> Signed weeks are locked. Late evidence opens a dated follow-up.</li>
+    </ol>
+  </section>
+</main>
+
+<script src="/v2.js?v=22"></script>
+</body>
+</html>

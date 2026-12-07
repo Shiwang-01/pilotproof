@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your pilots – PilotProof</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/pilots.css?v=7">
+</head>
+<body>
+
+<header class="appbar">
+  <a class="logo" href="/"><span class="mark"></span>PilotProof</a>
+  <nav aria-label="App"><a href="/pilots.html" aria-current="page">Pilots</a></nav>
+  <a class="btn" href="/start.html">Start a pilot</a>
+</header>
+
+<main class="desk">
+  <div class="top">
+    <h1 id="headline">Pilots</h1>
+    <p class="sample" id="samplenote"></p>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Show">
+    <button role="tab" data-tab="needs" aria-selected="true">Needs you <b></b></button>
+    <button role="tab" data-tab="ready">Ready to sign <b></b></button>
+    <button role="tab" data-tab="quiet">Nothing to do <b></b></button>
+    <button role="tab" data-tab="ended">Ended <b></b></button>
+    <button role="tab" data-tab="all">All <b></b></button>
+  </div>
+
+  <div class="tools">
+    <label class="search"><span class="sr">Search</span><input id="q" type="search" placeholder="Search a startup, customer or person" autocomplete="off"></label>
+    <label><span class="sr">Verdict</span><select id="fv"><option value="">Any verdict</option><option>Contradicted</option><option>At risk</option><option>Unproven</option><option>No evidence</option><option>Confirmed</option></select></label>
+    <label><span class="sr">Owner</span><select id="fo"><option value="">Anyone</option></select></label>
+    <label><span class="sr">Sort</span><select id="so"><option value="due">Decision soonest</option><option value="risk">Riskiest first</option><option value="name">Name</option></select></label>
+  </div>
+
+  <div class="key" aria-label="What the squares mean">
+    <span class="kt">Each pilot is checked every week on three things: is it used, does it work, has the buyer agreed.</span>
+    <span><i class="c good"></i>On track</span><span><i class="c warn"></i>Unclear, data missing</span><span><i class="c bad"></i>At risk</span><span><i class="c none"></i>No evidence yet</span><span><i class="c future"></i>Not reached yet</span>
+  </div>
+
+  <div class="split">
+    <div class="list">
+      <div class="lhead" aria-hidden="true"><span>Pilot <em id="count"></em></span><span class="sq"><span>Used</span><span>Worked</span><span>Buyer</span></span><span>Verdict</span><span>Go/no-go</span><span>Owner</span></div>
+      <ul id="rows" role="listbox" aria-label="Pilots" tabindex="0"></ul>
+      <p class="empty" id="empty" hidden>No pilots match. Clear the search or pick another tab.</p>
+    </div>
+    <aside class="peek" id="peek" aria-live="polite"></aside>
+  </div>
+</main>
+
+<script src="/pilots.js?v=17"></script>
+</body>
+</html>

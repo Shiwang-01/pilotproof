@@ -1,0 +1,30 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 744,
+ "answer": {
+  "claims": [
+   {
+    "source": "call_2026-10-19_kickoff.txt",
+    "line": 7,
+    "quote": "Twenty of our twenty-four would tell me it's stuck.",
+    "criterion": "c1",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-10-19_kickoff.txt",
+    "line": 9,
+    "quote": "About 82% across the three hotels. I'd want 90%.",
+    "criterion": "c2",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-10-19_kickoff.txt",
+    "line": 11,
+    "quote": "Marcus Bell, our finance director. He'll want the numbers in writing.",
+    "criterion": "c3",
+    "stance": "context"
+   }
+  ]
+ }
+}

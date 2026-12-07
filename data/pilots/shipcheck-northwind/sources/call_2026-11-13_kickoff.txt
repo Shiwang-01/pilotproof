@@ -1,0 +1,13 @@
+# Kickoff call, pilot scope and success criteria
+# Friday 13 November 2026, 16:00 to 16:30
+# Participants: Leo Martins (Shipcheck), Sam Patel (Northwind Payments)
+Leo: Before we start, can we agree what success looks like?
+Sam: Sure. A pull request waits about nine hours for its first review today.
+Leo: Would under four hours be a fair target?
+Sam: Under four hours would be a big deal for us.
+Leo: How many of the twelve engineers need to use it each week?
+Sam: Eight of twelve. Platform will be the hardest to convince.
+Leo: And quality?
+Sam: In Q3 we had about ten bugs a week reach production. Twenty percent fewer would justify the cost.
+Leo: Who signs off on a rollout?
+Sam: Dana Okafor, our VP of engineering. She'll want a security review first.

@@ -1,0 +1,253 @@
+date,team,engineer,reviews_run,review_hours
+2026-11-16,Payments API,eng-1,1,2.4
+2026-11-16,Payments API,eng-2,2,2.9
+2026-11-16,Payments API,eng-3,3,2.2
+2026-11-16,Payments API,eng-4,4,2.7
+2026-11-16,Mobile,eng-5,1,2.4
+2026-11-16,Mobile,eng-6,2,2.9
+2026-11-16,Mobile,eng-7,3,2.2
+2026-11-16,Mobile,eng-8,4,2.7
+2026-11-16,Platform,eng-9,1,2.4
+2026-11-16,Platform,eng-10,0,
+2026-11-16,Platform,eng-11,0,
+2026-11-16,Platform,eng-12,0,
+2026-11-17,Payments API,eng-1,2,2.5
+2026-11-17,Payments API,eng-2,3,3.0
+2026-11-17,Payments API,eng-3,4,2.3
+2026-11-17,Payments API,eng-4,1,2.8
+2026-11-17,Mobile,eng-5,2,2.5
+2026-11-17,Mobile,eng-6,3,3.0
+2026-11-17,Mobile,eng-7,4,2.3
+2026-11-17,Mobile,eng-8,1,2.8
+2026-11-17,Platform,eng-9,2,2.5
+2026-11-17,Platform,eng-10,0,
+2026-11-17,Platform,eng-11,0,
+2026-11-17,Platform,eng-12,0,
+2026-11-18,Payments API,eng-1,3,2.6
+2026-11-18,Payments API,eng-2,4,3.1
+2026-11-18,Payments API,eng-3,1,2.4
+2026-11-18,Payments API,eng-4,2,2.9
+2026-11-18,Mobile,eng-5,3,2.6
+2026-11-18,Mobile,eng-6,4,3.1
+2026-11-18,Mobile,eng-7,1,2.4
+2026-11-18,Mobile,eng-8,2,2.9
+2026-11-18,Platform,eng-9,3,2.6
+2026-11-18,Platform,eng-10,0,
+2026-11-18,Platform,eng-11,0,
+2026-11-18,Platform,eng-12,0,
+2026-11-19,Payments API,eng-1,4,2.7
+2026-11-19,Payments API,eng-2,1,2.0
+2026-11-19,Payments API,eng-3,2,2.5
+2026-11-19,Payments API,eng-4,3,3.0
+2026-11-19,Mobile,eng-5,4,2.7
+2026-11-19,Mobile,eng-6,1,2.0
+2026-11-19,Mobile,eng-7,2,2.5
+2026-11-19,Mobile,eng-8,3,3.0
+2026-11-19,Platform,eng-9,4,2.7
+2026-11-19,Platform,eng-10,0,
+2026-11-19,Platform,eng-11,0,
+2026-11-19,Platform,eng-12,0,
+2026-11-20,Payments API,eng-1,1,2.8
+2026-11-20,Payments API,eng-2,2,2.1
+2026-11-20,Payments API,eng-3,3,2.6
+2026-11-20,Payments API,eng-4,4,3.1
+2026-11-20,Mobile,eng-5,1,2.8
+2026-11-20,Mobile,eng-6,2,2.1
+2026-11-20,Mobile,eng-7,3,2.6
+2026-11-20,Mobile,eng-8,4,3.1
+2026-11-20,Platform,eng-9,1,2.8
+2026-11-20,Platform,eng-10,0,
+2026-11-20,Platform,eng-11,0,
+2026-11-20,Platform,eng-12,0,
+2026-11-21,Payments API,eng-1,0,
+2026-11-21,Payments API,eng-2,0,
+2026-11-21,Payments API,eng-3,0,
+2026-11-21,Payments API,eng-4,0,
+2026-11-21,Mobile,eng-5,0,
+2026-11-21,Mobile,eng-6,0,
+2026-11-21,Mobile,eng-7,0,
+2026-11-21,Mobile,eng-8,0,
+2026-11-21,Platform,eng-9,0,
+2026-11-21,Platform,eng-10,0,
+2026-11-21,Platform,eng-11,0,
+2026-11-21,Platform,eng-12,0,
+2026-11-22,Payments API,eng-1,0,
+2026-11-22,Payments API,eng-2,0,
+2026-11-22,Payments API,eng-3,0,
+2026-11-22,Payments API,eng-4,0,
+2026-11-22,Mobile,eng-5,0,
+2026-11-22,Mobile,eng-6,0,
+2026-11-22,Mobile,eng-7,0,
+2026-11-22,Mobile,eng-8,0,
+2026-11-22,Platform,eng-9,0,
+2026-11-22,Platform,eng-10,0,
+2026-11-22,Platform,eng-11,0,
+2026-11-22,Platform,eng-12,0,
+2026-11-23,Payments API,eng-1,4,3.1
+2026-11-23,Payments API,eng-2,1,2.4
+2026-11-23,Payments API,eng-3,2,2.9
+2026-11-23,Payments API,eng-4,3,2.2
+2026-11-23,Mobile,eng-5,4,3.1
+2026-11-23,Mobile,eng-6,1,2.4
+2026-11-23,Mobile,eng-7,2,2.9
+2026-11-23,Mobile,eng-8,3,2.2
+2026-11-23,Platform,eng-9,4,3.1
+2026-11-23,Platform,eng-10,1,2.4
+2026-11-23,Platform,eng-11,0,
+2026-11-23,Platform,eng-12,0,
+2026-11-24,Payments API,eng-1,1,2.0
+2026-11-24,Payments API,eng-2,2,2.5
+2026-11-24,Payments API,eng-3,3,3.0
+2026-11-24,Payments API,eng-4,4,2.3
+2026-11-24,Mobile,eng-5,1,2.0
+2026-11-24,Mobile,eng-6,2,2.5
+2026-11-24,Mobile,eng-7,3,3.0
+2026-11-24,Mobile,eng-8,4,2.3
+2026-11-24,Platform,eng-9,1,2.0
+2026-11-24,Platform,eng-10,2,2.5
+2026-11-24,Platform,eng-11,0,
+2026-11-24,Platform,eng-12,0,
+2026-11-25,Payments API,eng-1,2,2.1
+2026-11-25,Payments API,eng-2,3,2.6
+2026-11-25,Payments API,eng-3,4,3.1
+2026-11-25,Payments API,eng-4,1,2.4
+2026-11-25,Mobile,eng-5,2,2.1
+2026-11-25,Mobile,eng-6,3,2.6
+2026-11-25,Mobile,eng-7,4,3.1
+2026-11-25,Mobile,eng-8,1,2.4
+2026-11-25,Platform,eng-9,2,2.1
+2026-11-25,Platform,eng-10,3,2.6
+2026-11-25,Platform,eng-11,0,
+2026-11-25,Platform,eng-12,0,
+2026-11-26,Payments API,eng-1,3,2.2
+2026-11-26,Payments API,eng-2,4,2.7
+2026-11-26,Payments API,eng-3,1,2.0
+2026-11-26,Payments API,eng-4,2,2.5
+2026-11-26,Mobile,eng-5,3,2.2
+2026-11-26,Mobile,eng-6,4,2.7
+2026-11-26,Mobile,eng-7,1,2.0
+2026-11-26,Mobile,eng-8,2,2.5
+2026-11-26,Platform,eng-9,3,2.2
+2026-11-26,Platform,eng-10,4,2.7
+2026-11-26,Platform,eng-11,0,
+2026-11-26,Platform,eng-12,0,
+2026-11-27,Payments API,eng-1,4,2.3
+2026-11-27,Payments API,eng-2,1,2.8
+2026-11-27,Payments API,eng-3,2,2.1
+2026-11-27,Payments API,eng-4,3,2.6
+2026-11-27,Mobile,eng-5,4,2.3
+2026-11-27,Mobile,eng-6,1,2.8
+2026-11-27,Mobile,eng-7,2,2.1
+2026-11-27,Mobile,eng-8,3,2.6
+2026-11-27,Platform,eng-9,4,2.3
+2026-11-27,Platform,eng-10,1,2.8
+2026-11-27,Platform,eng-11,0,
+2026-11-27,Platform,eng-12,0,
+2026-11-28,Payments API,eng-1,0,
+2026-11-28,Payments API,eng-2,0,
+2026-11-28,Payments API,eng-3,0,
+2026-11-28,Payments API,eng-4,0,
+2026-11-28,Mobile,eng-5,0,
+2026-11-28,Mobile,eng-6,0,
+2026-11-28,Mobile,eng-7,0,
+2026-11-28,Mobile,eng-8,0,
+2026-11-28,Platform,eng-9,0,
+2026-11-28,Platform,eng-10,0,
+2026-11-28,Platform,eng-11,0,
+2026-11-28,Platform,eng-12,0,
+2026-11-29,Payments API,eng-1,0,
+2026-11-29,Payments API,eng-2,0,
+2026-11-29,Payments API,eng-3,0,
+2026-11-29,Payments API,eng-4,0,
+2026-11-29,Mobile,eng-5,0,
+2026-11-29,Mobile,eng-6,0,
+2026-11-29,Mobile,eng-7,0,
+2026-11-29,Mobile,eng-8,0,
+2026-11-29,Platform,eng-9,0,
+2026-11-29,Platform,eng-10,0,
+2026-11-29,Platform,eng-11,0,
+2026-11-29,Platform,eng-12,0,
+2026-11-30,Payments API,eng-1,3,2.6
+2026-11-30,Payments API,eng-2,4,3.1
+2026-11-30,Payments API,eng-3,1,2.4
+2026-11-30,Payments API,eng-4,2,2.9
+2026-11-30,Mobile,eng-5,3,2.6
+2026-11-30,Mobile,eng-6,4,3.1
+2026-11-30,Mobile,eng-7,1,2.4
+2026-11-30,Mobile,eng-8,2,2.9
+2026-11-30,Platform,eng-9,3,2.6
+2026-11-30,Platform,eng-10,4,3.1
+2026-11-30,Platform,eng-11,0,
+2026-11-30,Platform,eng-12,0,
+2026-12-01,Payments API,eng-1,2,2.1
+2026-12-01,Payments API,eng-2,3,2.6
+2026-12-01,Payments API,eng-3,4,3.1
+2026-12-01,Payments API,eng-4,1,2.4
+2026-12-01,Mobile,eng-5,2,2.1
+2026-12-01,Mobile,eng-6,3,2.6
+2026-12-01,Mobile,eng-7,4,3.1
+2026-12-01,Mobile,eng-8,1,2.4
+2026-12-01,Platform,eng-9,2,2.1
+2026-12-01,Platform,eng-10,3,2.6
+2026-12-01,Platform,eng-11,0,
+2026-12-01,Platform,eng-12,0,
+2026-12-02,Payments API,eng-1,3,2.2
+2026-12-02,Payments API,eng-2,4,2.7
+2026-12-02,Payments API,eng-3,1,2.0
+2026-12-02,Payments API,eng-4,2,2.5
+2026-12-02,Mobile,eng-5,3,2.2
+2026-12-02,Mobile,eng-6,4,2.7
+2026-12-02,Mobile,eng-7,1,2.0
+2026-12-02,Mobile,eng-8,2,2.5
+2026-12-02,Platform,eng-9,3,2.2
+2026-12-02,Platform,eng-10,4,2.7
+2026-12-02,Platform,eng-11,0,
+2026-12-02,Platform,eng-12,0,
+2026-12-03,Payments API,eng-1,4,2.3
+2026-12-03,Payments API,eng-2,1,2.8
+2026-12-03,Payments API,eng-3,2,2.1
+2026-12-03,Payments API,eng-4,3,2.6
+2026-12-03,Mobile,eng-5,4,2.3
+2026-12-03,Mobile,eng-6,1,2.8
+2026-12-03,Mobile,eng-7,2,2.1
+2026-12-03,Mobile,eng-8,3,2.6
+2026-12-03,Platform,eng-9,4,2.3
+2026-12-03,Platform,eng-10,1,2.8
+2026-12-03,Platform,eng-11,0,
+2026-12-03,Platform,eng-12,0,
+2026-12-04,Payments API,eng-1,1,2.4
+2026-12-04,Payments API,eng-2,2,2.9
+2026-12-04,Payments API,eng-3,3,2.2
+2026-12-04,Payments API,eng-4,4,2.7
+2026-12-04,Mobile,eng-5,1,2.4
+2026-12-04,Mobile,eng-6,2,2.9
+2026-12-04,Mobile,eng-7,3,2.2
+2026-12-04,Mobile,eng-8,4,2.7
+2026-12-04,Platform,eng-9,1,2.4
+2026-12-04,Platform,eng-10,2,2.9
+2026-12-04,Platform,eng-11,0,
+2026-12-04,Platform,eng-12,0,
+2026-12-05,Payments API,eng-1,0,
+2026-12-05,Payments API,eng-2,0,
+2026-12-05,Payments API,eng-3,0,
+2026-12-05,Payments API,eng-4,0,
+2026-12-05,Mobile,eng-5,0,
+2026-12-05,Mobile,eng-6,0,
+2026-12-05,Mobile,eng-7,0,
+2026-12-05,Mobile,eng-8,0,
+2026-12-05,Platform,eng-9,0,
+2026-12-05,Platform,eng-10,0,
+2026-12-05,Platform,eng-11,0,
+2026-12-05,Platform,eng-12,0,
+2026-12-06,Payments API,eng-1,0,
+2026-12-06,Payments API,eng-2,0,
+2026-12-06,Payments API,eng-3,0,
+2026-12-06,Payments API,eng-4,0,
+2026-12-06,Mobile,eng-5,0,
+2026-12-06,Mobile,eng-6,0,
+2026-12-06,Mobile,eng-7,0,
+2026-12-06,Mobile,eng-8,0,
+2026-12-06,Platform,eng-9,0,
+2026-12-06,Platform,eng-10,0,
+2026-12-06,Platform,eng-11,0,
+2026-12-06,Platform,eng-12,0,

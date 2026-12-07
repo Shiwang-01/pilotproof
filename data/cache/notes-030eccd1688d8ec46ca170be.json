@@ -1,0 +1,9 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 923,
+ "answer": {
+  "analysis": "Elena said, 'The whole team uses it every shift.' In week 6, 15 of the 24 housekeepers completed rooms, leaving the criterion not met as the data is complete. Active housekeepers dropped steadily across the history from 22 in week 1 to 15 in week 6.",
+  "weakest": "Elena claimed that 'The whole team uses it every shift,' which matters because it contradicts the recorded drop to 15 active housekeepers."
+ }
+}

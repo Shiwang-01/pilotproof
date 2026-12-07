@@ -1,0 +1,9 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 684,
+ "answer": {
+  "analysis": "Elena said Marcus Bell, our finance director. He'll want the numbers in writing. We are at week 2 of 6, leaving 4 weeks, with no evidence yet regarding the rollout sign-off from the finance director.",
+  "weakest": "The data cannot show the finance director's direct response to the written numbers, which leaves the timeline for the rollout sign-off uncertain."
+ }
+}

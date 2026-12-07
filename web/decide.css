@@ -1,0 +1,54 @@
+/* Decision day: reuses the review's head, week strip, decision card and rail; adds the scorecard. */
+
+/* scorecard: one row per agreed result */
+.sc{margin-top:16px}
+.sc-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(220px,.9fr) minmax(0,1.25fr);gap:20px;padding:16px 0;border-top:1px solid var(--rule);align-items:start}
+.sc-head{padding:0 0 8px;border-top:0;font-size:12.5px;font-weight:600;color:var(--mute)}
+.sc-crit .area{font-size:12.5px;font-weight:700;color:var(--mute)}
+.sc-crit p{font-size:15px;line-height:1.4;margin-top:2px}
+.sc-weeks{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:4px;text-align:center}
+.sc-cell{display:flex;flex-direction:column;align-items:center;gap:4px}
+.sc-cell .c{width:100%;height:22px}
+.sc-cell small{font-size:12px;color:var(--ink2);min-height:16px;font-variant-numeric:tabular-nums}
+.sc-end b{font-size:15px}
+.sc-end p{font-size:14px;color:var(--ink2);margin-top:2px}
+.sc-end blockquote{margin-top:8px;padding-left:12px;border-left:3px solid #FFE37A}
+.sc-end .q{font:400 17px/1.4 var(--news);color:var(--ink)}
+.sc-end .src{font-size:13px;margin-top:2px}
+
+/* your weekly decisions, folded */
+.past{padding:0}
+.past summary{display:flex;align-items:baseline;gap:12px;padding:16px 24px;cursor:pointer;list-style:none}
+.past summary::-webkit-details-marker{display:none}
+.past summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg);margin-right:2px;align-self:center}
+.past[open] summary::before{transform:rotate(45deg)}
+.past summary h2{font-size:17px}
+.past summary .cnote{margin:0}
+.past ol{list-style:none;padding:0 24px 18px;display:grid;gap:0}
+.past li{display:grid;grid-template-columns:64px minmax(0,220px) minmax(0,1fr);gap:14px;padding:8px 0;border-top:1px solid var(--rule);font-size:14px}
+.past li .why{color:var(--ink2)}
+
+/* final decision */
+.agent.rec .weak{margin-top:8px;font-size:14.5px}
+.choice .ext{margin-left:6px;height:30px;border:1.5px solid #CFCFC9;border-radius:6px;background:#fff;padding:0 6px;font-size:13.5px}
+.choice .ext:disabled{opacity:.6}
+.decision.closed{box-shadow:0 0 0 1.5px var(--good),0 20px 40px -30px rgba(0,0,0,.35)}
+
+/* rail tally */
+.tally{list-style:none;margin-top:12px;display:grid;gap:8px}
+.tally li{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.tally a{color:var(--ink);text-decoration:underline;text-decoration-color:#A9A9A3;text-underline-offset:2px}
+.tally b{font-size:13.5px;text-align:right}
+
+@media (max-width:900px){
+  .sc-row{grid-template-columns:1fr;gap:10px}
+  .sc-head{display:none}
+  .sc-weeks{max-width:380px}
+  .sc-cell::before{content:attr(data-w);font-size:11px;color:var(--mute)}
+}
+@media (max-width:760px){
+  .past summary,.past ol{padding-left:16px;padding-right:16px}
+  .agent.rec{grid-template-columns:1fr;gap:8px} .agent.rec .byagent{justify-self:start}
+  .past li{grid-template-columns:56px 1fr} .past li .why{grid-column:2}
+}
+.past li a{font-weight:700;color:var(--ink);text-decoration:none} .past li a:hover{text-decoration:underline}

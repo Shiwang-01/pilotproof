@@ -1,0 +1,9 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "tokens": 1037,
+ "answer": {
+  "analysis": "The share of rooms ready by 3 pm this week is 84 %, which is below the 90 % target, so the criterion is not met. Without the prior week’s percentage, we cannot tell whether performance is improving or declining.",
+  "weakest": "The analysis cannot show the trend because the previous week’s share of rooms ready is not provided, leaving the change unknown."
+ }
+}

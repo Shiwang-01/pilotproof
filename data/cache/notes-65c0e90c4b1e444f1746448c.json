@@ -1,0 +1,9 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 1050,
+ "answer": {
+  "analysis": "Priya said \"Everyone's on it now\". For week 3, 3 of the 8 doctors use it every week, so the criterion is not met. The data is complete, and confirmed active doctors changed from 7 in week 1 to 5 in week 2 and 3 in week 3.",
+  "weakest": "Ben Carter said \"Most of us at Harbor have gone back to typing until that's fixed.\", which matters because it points to technical friction at one of the sites."
+ }
+}

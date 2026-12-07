@@ -1,0 +1,169 @@
+date,clinic,doctor,notes_created,note_minutes
+2026-11-16,Elm Street,dr-1,7,3.8
+2026-11-16,Elm Street,dr-2,8,3.6
+2026-11-16,Elm Street,dr-3,9,3.4
+2026-11-16,Elm Street,dr-4,10,3.2
+2026-11-16,Harbor,dr-5,7,3.8
+2026-11-16,Harbor,dr-6,8,3.6
+2026-11-16,Harbor,dr-7,9,3.4
+2026-11-16,Harbor,dr-8,0,
+2026-11-17,Elm Street,dr-1,8,3.9
+2026-11-17,Elm Street,dr-2,9,3.7
+2026-11-17,Elm Street,dr-3,10,3.5
+2026-11-17,Elm Street,dr-4,6,3.3
+2026-11-17,Harbor,dr-5,8,3.9
+2026-11-17,Harbor,dr-6,9,3.7
+2026-11-17,Harbor,dr-7,10,3.5
+2026-11-17,Harbor,dr-8,0,
+2026-11-18,Elm Street,dr-1,9,3.1
+2026-11-18,Elm Street,dr-2,10,3.8
+2026-11-18,Elm Street,dr-3,6,3.6
+2026-11-18,Elm Street,dr-4,7,3.4
+2026-11-18,Harbor,dr-5,9,3.1
+2026-11-18,Harbor,dr-6,10,3.8
+2026-11-18,Harbor,dr-7,6,3.6
+2026-11-18,Harbor,dr-8,0,
+2026-11-19,Elm Street,dr-1,10,3.2
+2026-11-19,Elm Street,dr-2,6,3.9
+2026-11-19,Elm Street,dr-3,7,3.7
+2026-11-19,Elm Street,dr-4,8,3.5
+2026-11-19,Harbor,dr-5,10,3.2
+2026-11-19,Harbor,dr-6,6,3.9
+2026-11-19,Harbor,dr-7,7,3.7
+2026-11-19,Harbor,dr-8,0,
+2026-11-20,Elm Street,dr-1,6,3.3
+2026-11-20,Elm Street,dr-2,7,3.1
+2026-11-20,Elm Street,dr-3,8,3.8
+2026-11-20,Elm Street,dr-4,9,3.6
+2026-11-20,Harbor,dr-5,6,3.3
+2026-11-20,Harbor,dr-6,7,3.1
+2026-11-20,Harbor,dr-7,8,3.8
+2026-11-20,Harbor,dr-8,0,
+2026-11-21,Elm Street,dr-1,0,
+2026-11-21,Elm Street,dr-2,0,
+2026-11-21,Elm Street,dr-3,0,
+2026-11-21,Elm Street,dr-4,0,
+2026-11-21,Harbor,dr-5,0,
+2026-11-21,Harbor,dr-6,0,
+2026-11-21,Harbor,dr-7,0,
+2026-11-21,Harbor,dr-8,0,
+2026-11-22,Elm Street,dr-1,0,
+2026-11-22,Elm Street,dr-2,0,
+2026-11-22,Elm Street,dr-3,0,
+2026-11-22,Elm Street,dr-4,0,
+2026-11-22,Harbor,dr-5,0,
+2026-11-22,Harbor,dr-6,0,
+2026-11-22,Harbor,dr-7,0,
+2026-11-22,Harbor,dr-8,0,
+2026-11-23,Elm Street,dr-1,9,3.6
+2026-11-23,Elm Street,dr-2,10,3.4
+2026-11-23,Elm Street,dr-3,6,3.2
+2026-11-23,Elm Street,dr-4,7,3.9
+2026-11-23,Harbor,dr-5,9,3.6
+2026-11-23,Harbor,dr-6,0,
+2026-11-23,Harbor,dr-7,0,
+2026-11-23,Harbor,dr-8,0,
+2026-11-24,Elm Street,dr-1,10,3.7
+2026-11-24,Elm Street,dr-2,6,3.5
+2026-11-24,Elm Street,dr-3,7,3.3
+2026-11-24,Elm Street,dr-4,8,3.1
+2026-11-24,Harbor,dr-5,0,
+2026-11-24,Harbor,dr-6,0,
+2026-11-24,Harbor,dr-7,0,
+2026-11-24,Harbor,dr-8,0,
+2026-11-25,Elm Street,dr-1,6,3.8
+2026-11-25,Elm Street,dr-2,7,3.6
+2026-11-25,Elm Street,dr-3,8,3.4
+2026-11-25,Elm Street,dr-4,9,3.2
+2026-11-25,Harbor,dr-5,0,
+2026-11-25,Harbor,dr-6,0,
+2026-11-25,Harbor,dr-7,0,
+2026-11-25,Harbor,dr-8,0,
+2026-11-26,Elm Street,dr-1,7,3.9
+2026-11-26,Elm Street,dr-2,8,3.7
+2026-11-26,Elm Street,dr-3,9,3.5
+2026-11-26,Elm Street,dr-4,10,3.3
+2026-11-26,Harbor,dr-5,0,
+2026-11-26,Harbor,dr-6,0,
+2026-11-26,Harbor,dr-7,0,
+2026-11-26,Harbor,dr-8,0,
+2026-11-27,Elm Street,dr-1,8,3.1
+2026-11-27,Elm Street,dr-2,9,3.8
+2026-11-27,Elm Street,dr-3,10,3.6
+2026-11-27,Elm Street,dr-4,6,3.4
+2026-11-27,Harbor,dr-5,0,
+2026-11-27,Harbor,dr-6,0,
+2026-11-27,Harbor,dr-7,0,
+2026-11-27,Harbor,dr-8,0,
+2026-11-28,Elm Street,dr-1,0,
+2026-11-28,Elm Street,dr-2,0,
+2026-11-28,Elm Street,dr-3,0,
+2026-11-28,Elm Street,dr-4,0,
+2026-11-28,Harbor,dr-5,0,
+2026-11-28,Harbor,dr-6,0,
+2026-11-28,Harbor,dr-7,0,
+2026-11-28,Harbor,dr-8,0,
+2026-11-29,Elm Street,dr-1,0,
+2026-11-29,Elm Street,dr-2,0,
+2026-11-29,Elm Street,dr-3,0,
+2026-11-29,Elm Street,dr-4,0,
+2026-11-29,Harbor,dr-5,0,
+2026-11-29,Harbor,dr-6,0,
+2026-11-29,Harbor,dr-7,0,
+2026-11-29,Harbor,dr-8,0,
+2026-11-30,Elm Street,dr-1,6,3.4
+2026-11-30,Elm Street,dr-2,7,3.2
+2026-11-30,Elm Street,dr-3,8,3.9
+2026-11-30,Elm Street,dr-4,0,
+2026-11-30,Harbor,dr-5,0,
+2026-11-30,Harbor,dr-6,0,
+2026-11-30,Harbor,dr-7,0,
+2026-11-30,Harbor,dr-8,0,
+2026-12-01,Elm Street,dr-1,7,3.2
+2026-12-01,Elm Street,dr-2,8,3.9
+2026-12-01,Elm Street,dr-3,9,3.7
+2026-12-01,Elm Street,dr-4,0,
+2026-12-01,Harbor,dr-5,0,
+2026-12-01,Harbor,dr-6,0,
+2026-12-01,Harbor,dr-7,0,
+2026-12-01,Harbor,dr-8,0,
+2026-12-02,Elm Street,dr-1,8,3.3
+2026-12-02,Elm Street,dr-2,9,3.1
+2026-12-02,Elm Street,dr-3,10,3.8
+2026-12-02,Elm Street,dr-4,0,
+2026-12-02,Harbor,dr-5,0,
+2026-12-02,Harbor,dr-6,0,
+2026-12-02,Harbor,dr-7,0,
+2026-12-02,Harbor,dr-8,0,
+2026-12-03,Elm Street,dr-1,9,3.4
+2026-12-03,Elm Street,dr-2,10,3.2
+2026-12-03,Elm Street,dr-3,6,3.9
+2026-12-03,Elm Street,dr-4,0,
+2026-12-03,Harbor,dr-5,0,
+2026-12-03,Harbor,dr-6,0,
+2026-12-03,Harbor,dr-7,0,
+2026-12-03,Harbor,dr-8,0,
+2026-12-04,Elm Street,dr-1,10,3.5
+2026-12-04,Elm Street,dr-2,6,3.3
+2026-12-04,Elm Street,dr-3,7,3.1
+2026-12-04,Elm Street,dr-4,0,
+2026-12-04,Harbor,dr-5,0,
+2026-12-04,Harbor,dr-6,0,
+2026-12-04,Harbor,dr-7,0,
+2026-12-04,Harbor,dr-8,0,
+2026-12-05,Elm Street,dr-1,0,
+2026-12-05,Elm Street,dr-2,0,
+2026-12-05,Elm Street,dr-3,0,
+2026-12-05,Elm Street,dr-4,0,
+2026-12-05,Harbor,dr-5,0,
+2026-12-05,Harbor,dr-6,0,
+2026-12-05,Harbor,dr-7,0,
+2026-12-05,Harbor,dr-8,0,
+2026-12-06,Elm Street,dr-1,0,
+2026-12-06,Elm Street,dr-2,0,
+2026-12-06,Elm Street,dr-3,0,
+2026-12-06,Elm Street,dr-4,0,
+2026-12-06,Harbor,dr-5,0,
+2026-12-06,Harbor,dr-6,0,
+2026-12-06,Harbor,dr-7,0,
+2026-12-06,Harbor,dr-8,0,

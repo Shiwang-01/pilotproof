@@ -1,0 +1,9 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 669,
+ "answer": {
+  "analysis": "We are at week 1 of the 6 pilot weeks, with 5 weeks left. There is currently no evidence that operations director Marc Dubois has agreed rollout terms.",
+  "weakest": "As Léa noted, \"Marc Dubois, our operations director. He holds the budget, I can only recommend,\" which matters because budget ownership sits outside the recommender's direct control."
+ }
+}

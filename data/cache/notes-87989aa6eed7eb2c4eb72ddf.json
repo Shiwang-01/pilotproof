@@ -1,0 +1,9 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 652,
+ "answer": {
+  "analysis": "For week 1, the median schedule time across 6 managers was 26.0 min, missing the threshold of 15 min. This is the first week of measurement, so no trend is available yet.",
+  "weakest": "This data cannot show why managers required 26.0 min to build the weekly schedule, leaving the underlying causes of the delay unexamined."
+ }
+}

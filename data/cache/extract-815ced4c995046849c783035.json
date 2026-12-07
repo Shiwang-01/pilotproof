@@ -1,0 +1,58 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 1191,
+ "answer": {
+  "claims": [
+   {
+    "source": "call_2026-12-07_kickoff.txt",
+    "line": 7,
+    "quote": "Nine of twelve would be a win.",
+    "criterion": "c1",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-12-07_kickoff.txt",
+    "line": 9,
+    "quote": "it should pay for itself.",
+    "criterion": "c3",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-12-07_kickoff.txt",
+    "line": 11,
+    "quote": "about 8% of lines were empty at any time.",
+    "criterion": "c2",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-12-07_kickoff.txt",
+    "line": 13,
+    "quote": "Owen Hale, our finance director.",
+    "criterion": "c4",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-12-20_call.txt",
+    "line": 5,
+    "quote": "the managers love the alerts.",
+    "criterion": "c1",
+    "stance": "supports"
+   },
+   {
+    "source": "call_2026-12-20_call.txt",
+    "line": 6,
+    "quote": "Two stores were short-staffed, so they didn't get to them every day.",
+    "criterion": "c1",
+    "stance": "contradicts"
+   },
+   {
+    "source": "call_2026-12-20_call.txt",
+    "line": 8,
+    "quote": "Not yet, I'll show him the numbers after week three.",
+    "criterion": "c4",
+    "stance": "context"
+   }
+  ]
+ }
+}

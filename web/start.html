@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start a pilot – PilotProof</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/pilots.css?v=7">
+<link rel="stylesheet" href="/start.css?v=5">
+</head>
+<body>
+
+<header class="appbar">
+  <a class="logo" href="/"><span class="mark"></span>PilotProof</a>
+  <nav aria-label="App"><a href="/pilots.html">Pilots</a></nav>
+  <a class="btn line" href="/pilots.html">Cancel</a>
+</header>
+
+<main class="setup">
+  <aside class="rail">
+    <h1>Start a pilot</h1>
+    <p class="hint">Four steps, about five minutes. The agent drafts, you decide.</p>
+    <ol class="steps" id="steps">
+      <li data-s="1" aria-current="step"><span class="n">1</span><span><b>The pilot</b><small>Who and when</small></span></li>
+      <li data-s="2"><span class="n">2</span><span><b>What counts as success</b><small>From your kickoff call</small></span></li>
+      <li data-s="3"><span class="n">3</span><span><b>Where the evidence comes from</b><small>The exports you'll add</small></span></li>
+      <li data-s="4"><span class="n">4</span><span><b>Agree and lock</b><small>Then week 1 starts</small></span></li>
+    </ol>
+    <button class="ghost" type="button" id="sample">Fill in a sample pilot</button>
+  </aside>
+
+  <!-- 1. the pilot -->
+  <section class="pane" data-s="1" aria-labelledby="h1s">
+    <h2 id="h1s">The pilot</h2>
+    <p class="lede">Who is involved and when you decide. The agent uses these names to tell who said what.</p>
+    <form class="grid" id="f1" novalidate>
+      <label>Your startup<input name="startup" required placeholder="Gapscan"></label>
+      <label>What you're piloting<input name="product" required placeholder="Out-of-stock alerts"></label>
+      <label>Customer<input name="partner" required placeholder="Hartwell Grocers"></label>
+      <div class="pair"><label>How many users<input name="n" type="number" min="1" required placeholder="9"></label>
+        <label>Their role<input name="people" required placeholder="store managers"></label></div>
+      <fieldset><legend>Champion <small>Runs the pilot day to day</small></legend>
+        <input name="champ" required placeholder="Full name" aria-label="Champion's name"><input name="champRole" required placeholder="Role" aria-label="Champion's role"></fieldset>
+      <fieldset><legend>Budget owner <small>Signs the rollout</small></legend>
+        <input name="buyer" required placeholder="Full name" aria-label="Budget owner's name"><input name="buyerRole" required placeholder="Role" aria-label="Budget owner's role"></fieldset>
+      <label>First day<input name="start" type="date" required></label>
+      <div class="len"><span class="lab">Length</span><div class="seg" role="radiogroup" aria-label="Length">
+        <label><input type="radio" name="weeks" value="4">4 weeks</label><label><input type="radio" name="weeks" value="6" checked>6 weeks</label><label><input type="radio" name="weeks" value="8">8 weeks</label></div>
+        <p class="decide" id="decide">Pick a first day to see the decision day.</p></div>
+    </form>
+    <p class="err" id="e1" role="alert"></p>
+    <div class="nav"><button class="btn" type="button" data-next="2">Continue</button></div>
+  </section>
+
+  <!-- 2. success criteria -->
+  <section class="pane" data-s="2" hidden aria-labelledby="h2s">
+    <h2 id="h2s">What counts as success</h2>
+    <p class="lede">Paste the notes or transcript of the call where you agreed the goals. The agent drafts each criterion from what was said, and flags anything that can't be measured.</p>
+    <div class="two">
+      <div class="notes">
+        <div class="ntop"><b>Kickoff call</b><button class="ghost sm" type="button" id="editNotes" hidden>Edit notes</button></div>
+        <textarea id="notes" spellcheck="false" placeholder="Paste call notes or a transcript here."></textarea>
+        <ol class="lines" id="lines" hidden></ol>
+        <button class="btn" type="button" id="draft">Draft the criteria</button>
+      </div>
+      <div class="crit" id="crit">
+        <div class="placeholder" id="ph"><p>The drafted criteria appear here, one for each thing you need to prove:</p>
+          <ul><li><b>Used</b> Are enough people using it?</li><li><b>Worked</b> Did it change the number you care about?</li><li><b>Buyer</b> Will the person with the budget sign?</li></ul></div>
+      </div>
+    </div>
+    <p class="err" id="e2" role="alert"></p>
+    <div class="nav"><button class="ghost" type="button" data-next="1">Back</button><button class="btn" type="button" data-next="3">Continue</button></div>
+  </section>
+
+  <!-- 3. evidence -->
+  <section class="pane" data-s="3" hidden aria-labelledby="h3s">
+    <h2 id="h3s">Where the evidence comes from</h2>
+    <p class="lede">Each week you add the latest exports, calls and emails. Add the first ones now so the agent can learn the columns. You check what it found.</p>
+    <div class="sources" id="sources"></div>
+    <p class="err" id="e3" role="alert"></p>
+    <div class="nav"><button class="ghost" type="button" data-next="2">Back</button><button class="btn" type="button" data-next="4">Continue</button></div>
+  </section>
+
+  <!-- 4. lock -->
+  <section class="pane" data-s="4" hidden aria-labelledby="h4s">
+    <h2 id="h4s">Agree and lock</h2>
+    <p class="lede">Both sides agree the criteria before week 1. After you lock them, any change needs a reason and is kept on record.</p>
+    <div class="sheet" id="sheet"></div>
+    <div class="agree">
+      <label class="check"><input type="checkbox" id="champOk"><span id="champOkText">Your champion agreed to these criteria.</span></label>
+      <button class="ghost sm" type="button" id="copy">Copy the summary to send them</button>
+      <label class="sign">Sign with your full name<input id="sig" autocomplete="name" placeholder="Full name"></label>
+    </div>
+    <p class="err" id="e4" role="alert"></p>
+    <div class="nav"><button class="ghost" type="button" data-next="3">Back</button><button class="btn" type="button" id="lock">Lock and start week 1</button></div>
+  </section>
+
+  <section class="pane done" data-s="5" hidden aria-live="polite">
+    <span class="stamp big good-t">Locked</span>
+    <h2 id="doneH">Pilot started.</h2>
+    <p class="lede" id="doneP"></p>
+    <div class="nav"><a class="btn" href="/pilots.html">Go to your pilots</a></div>
+  </section>
+</main>
+
+<script src="/start.js?v=5"></script>
+</body>
+</html>

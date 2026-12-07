@@ -1,0 +1,8 @@
+# Email from Dana Okafor to Leo Martins
+# Thursday 3 December 2026, 17:41
+# Subject: Shipcheck rollout
+From: Dana Okafor
+Hi Leo,
+The security review passed with no open issues.
+I approve rollout to all 40 engineers at the quoted price, starting in January, subject to the final week's numbers holding.
+Dana

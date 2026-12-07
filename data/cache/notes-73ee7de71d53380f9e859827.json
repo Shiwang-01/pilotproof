@@ -1,0 +1,9 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 603,
+ "answer": {
+  "analysis": "Week 3 shows a change of -13.3%, compared to a change of -15.0% last week. The criterion is set at -30%, meaning the status is currently not met.",
+  "weakest": "This data cannot show why the trend moved from a change of -15.0% to -13.3%, which leaves the underlying drivers of the change unclear."
+ }
+}

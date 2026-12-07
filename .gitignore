@@ -1,0 +1,6 @@
+.env
+data/pilotproof.db
+data/pilots/*/uploads*/
+__pycache__/
+.pytest_cache/
+.claude/

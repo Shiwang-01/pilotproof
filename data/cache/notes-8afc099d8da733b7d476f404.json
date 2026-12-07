@@ -1,0 +1,9 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 594,
+ "answer": {
+  "analysis": "Week 2 shows a change of -15.0%, moving from the previous week's change of -20.0%. The threshold of -30% is not met.",
+  "weakest": "This data cannot show why the weekly metric shifted from -20.0% to -15.0%, leaving the underlying drivers of the change unclear."
+ }
+}

@@ -1,0 +1,227 @@
+"""Starting a pilot: the agent drafts success criteria from the kickoff notes, the founder edits and locks them.
+
+- Every criterion must quote a line of the notes word for word, or it is thrown out.
+- A number counts as "said" only if it appears on the quoted line; otherwise it is the agent's suggestion and is marked as one.
+- Vague goals ("it should pay for itself") come back as a flag with a suggested measurable criterion; the founder must use or drop it.
+- Locking writes the pilot to disk. Nothing is ever sent to the customer.
+"""
+import json
+import re
+from datetime import date, timedelta
+
+from .ingest import DATA
+from .llm import LLM
+
+PROOFS = ("Used", "Worked", "Buyer")
+SOURCES = {"Used": "usage", "Worked": "results", "Buyer": "talk"}
+WORDS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
+                                     "fifteen sixteen seventeen eighteen nineteen twenty".split())}
+WORDS.update({"thirty": 30, "forty": 40, "fifty": 50, "half": 50, "dozen": 12})
+
+
+def numbered(notes):
+    return {i: l for i, l in enumerate(notes.splitlines(), 1)}
+
+
+def numbers_in(text):
+    t = text.lower()
+    found = {float(x) for x in re.findall(r"\d+(?:\.\d+)?", t)}
+    found |= {float(v) for w, v in WORDS.items() if re.search(rf"\b{w}\b", t)}
+    return found
+
+
+def _norm(s):
+    return re.sub(r"\s+", " ", s.replace("’", "'").replace("“", '"').replace("”", '"')).strip().lower()
+
+
+def prompt(notes, info):
+    lines = "\n".join(f"{i}: {l}" for i, l in numbered(notes).items())
+    return f"""You help a startup founder turn a pilot kickoff call into success criteria their customer agrees to.
+
+Pilot: {info.get('startup')} ({info.get('product')}) at {info.get('partner')}, for {info.get('n')} {info.get('people')}, {info.get('weeks')} weeks.
+Champion: {info.get('champ')}. Budget owner: {info.get('buyer')}, {info.get('buyerRole')}.
+
+Kickoff notes, numbered:
+{lines}
+
+Write 1 to 5 criteria. Each one checks one of three things:
+- "Used": enough people use the product each week (checked against a usage export)
+- "Worked": a business number moves (checked against a results export)
+- "Buyer": the budget owner agrees rollout terms (checked against calls and emails)
+
+Rules:
+- Lines starting with "#" are the file's header (title, date, participants). Never use them as "line".
+- "line" is the spoken line the criterion comes from; "quote" is copied word for word from that line (a phrase of it is fine).
+- For "Buyer", use the line where the budget owner or the sign-off is discussed; its number is the pilot week by which they agree (set number_said true if it is the last week of the pilot).
+- "text" is the criterion in plain words, with exactly one "{{n}}" where its number goes, e.g. "At least {{n}} of the 12 store managers act on an alert every week".
+- "number" is that number. "number_said" is true only if the number (or its word, like "nine") is on the quoted line. If nobody named a number, suggest a sensible one and set number_said false.
+- "meta" is one short sentence: how it is measured, or why the number is a suggestion.
+- If someone states a goal that can't be measured (like "it should pay for itself"), still write a measurable criterion for it and add "flag": {{"line": <line of the vague goal>, "quote": <its words>, "why": "<one sentence: why it can't be checked>"}}.
+- If the budget owner was not on the call, say so in the Buyer criterion's meta.
+- Never invent facts that are not in the notes.
+
+Return JSON only: {{"criteria": [{{"proof": "Used|Worked|Buyer", "text": "...", "number": 9, "number_said": true, "line": 7, "quote": "...", "meta": "...", "flag": null}}]}}"""
+
+
+def validator(notes):
+    L = numbered(notes)
+
+    def check(obj):
+        cs = obj.get("criteria") if isinstance(obj, dict) else None
+        if not isinstance(cs, list) or not 1 <= len(cs) <= 5:
+            return "criteria must be a list of 1 to 5 items"
+        for i, c in enumerate(cs, 1):
+            if c.get("proof") not in PROOFS:
+                return f"criterion {i}: proof must be Used, Worked or Buyer"
+            if not isinstance(c.get("text"), str) or c["text"].count("{n}") != 1:
+                return f"criterion {i}: text must contain exactly one {{n}}"
+            if not isinstance(c.get("number"), (int, float)) or c["number"] < 0:
+                return f"criterion {i}: number must be a non-negative number"
+            ln = c.get("line")
+            if not isinstance(ln, int) or ln not in L:
+                return f"criterion {i}: line {ln} is not in the notes"
+            if L[ln].lstrip().startswith("#"):
+                return f"criterion {i}: line {ln} is a header line, cite a spoken line"
+            if not c.get("quote") or _norm(c["quote"]) not in _norm(L[ln]):
+                return f"criterion {i}: quote is not on line {ln} word for word"
+            f = c.get("flag")
+            if f:
+                if not isinstance(f.get("line"), int) or f["line"] not in L or not f.get("quote") or _norm(f["quote"]) not in _norm(L[f["line"]]):
+                    return f"criterion {i}: flag quote is not on its line word for word"
+        return None
+    return check
+
+
+def _offline(notes, info):
+    """No model reachable: plain rules, so the founder is never stuck. Fewer, more cautious drafts."""
+    out, L = [], numbered(notes)
+    n = int(info.get("n") or 0)
+    for i, l in L.items():
+        if l.startswith("#"):
+            continue
+        t = l.lower()
+        nums = [x for x in numbers_in(l) if 0 < x <= max(n, 1)]
+        if n and nums and not any(c["proof"] == "Used" for c in out) and re.search(r"\b(of|out of)\b", t):
+            out.append({"proof": "Used", "text": f"At least {{n}} of the {n} {info.get('people') or 'people'} use it every week",
+                        "number": int(max(nums)), "number_said": True, "line": i, "quote": l.split(": ", 1)[-1],
+                        "meta": "Drafted by rules (no model was reachable). Check the wording.", "flag": None})
+        elif "%" in l and not any(c["proof"] == "Worked" for c in out):
+            pct = next(iter(sorted(x for x in numbers_in(l.split("%")[0][-6:]))), 10)
+            out.append({"proof": "Worked", "text": "The main result number improves by {n}% against the baseline",
+                        "number": pct, "number_said": True, "line": i, "quote": l.split(": ", 1)[-1],
+                        "meta": "Drafted by rules (no model was reachable). Name the exact number.", "flag": None})
+    buyer = (info.get("buyer") or "").split(" ")[0]
+    bl = next((i for i, l in L.items() if buyer and buyer in l), None)
+    out.append({"proof": "Buyer", "text": f"{info.get('buyer') or 'The budget owner'} agrees rollout terms by week {{n}}",
+                "number": int(info.get("weeks") or 6), "number_said": False, "line": bl or next(iter(L)),
+                "quote": (L[bl] if bl else next(iter(L.values()))).split(": ", 1)[-1],
+                "meta": "Agreement counts only when the budget owner's own call or email shows it.", "flag": None})
+    return {"criteria": out}
+
+
+def _tidy(s):
+    return re.sub(r"[‐‑‒–−]", "-", re.sub(r"[  ]", " ", str(s)))
+
+
+def draft_criteria(notes, info, trace):
+    llm = LLM(trace)
+    ans = llm.json("criteria", prompt(notes, info), validator(notes))
+    offline = ans is None
+    if offline:
+        ans = _offline(notes, info)
+    crits = []
+    for i, c in enumerate(ans["criteria"], 1):
+        said = bool(c.get("number_said")) and float(c["number"]) in numbers_in(numbered(notes)[c["line"]])
+        if c["proof"] == "Buyer" and float(c["number"]) == float(info.get("weeks") or 0):
+            said = True                          # "by week 6" is the pilot's own length, not a guess
+        meta = c.get("meta") or ""
+        before, after = _tidy(c["text"]).split("{n}")
+        meta = _tidy(meta)
+        crits.append({"id": f"c{i}", "proof": c["proof"], "text": [before, {"k": "a", "v": c["number"]}, after],
+                      "line": c["line"], "quote": c["quote"], "meta": meta.strip(), "said": said, "src": SOURCES[c["proof"]],
+                      "flag": c["flag"]["why"] if c.get("flag") else None,
+                      "flagged": {"line": c["flag"]["line"], "quote": c["flag"]["quote"]} if c.get("flag") else None,
+                      "note": c["proof"] == "Buyer"})
+    return {"criteria": crits, "offline": offline}
+
+
+# ---------- lock ----------
+
+def slug(s):
+    s = re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+    return s[:48] or "pilot"
+
+
+def _clean(s, limit=200):
+    return re.sub(r"\s+", " ", str(s or "")).strip()[:limit]
+
+
+def create(body):
+    """Validates and writes data/pilots/<id>/. Returns the new pilot's summary."""
+    p = body.get("pilot") or {}
+    need = ["startup", "product", "partner", "people", "champ", "buyer", "start", "weeks", "founder"]
+    missing = [k for k in need if not _clean(p.get(k))]
+    if missing:
+        raise ValueError("Missing: " + ", ".join(missing))
+    try:
+        start = date.fromisoformat(p["start"])
+        weeks = int(p["weeks"])
+        n = int(p.get("n") or 0)
+    except (ValueError, TypeError):
+        raise ValueError("Start date, weeks and number of people must be valid")
+    if not 1 <= weeks <= 26 or n < 1:
+        raise ValueError("Weeks must be 1 to 26 and people at least 1")
+    crits = [c for c in body.get("criteria") or [] if c.get("proof") in PROOFS]
+    if not crits:
+        raise ValueError("Keep at least one criterion")
+    if not body.get("champion_agreed"):
+        raise ValueError("The champion must have agreed")
+    notes = str(body.get("notes") or "")
+    if not notes.strip():
+        raise ValueError("The kickoff notes are missing")
+
+    base = slug(f"{p['startup']}-{p['partner']}")
+    pid, k = base, 2
+    while (DATA / pid).exists():
+        pid, k = f"{base}-{k}", k + 1
+    end = start + timedelta(days=weeks * 7 - 1)
+    decide = end + timedelta(days=5)
+    today = date.today().isoformat()
+
+    criteria = []
+    for i, c in enumerate(crits, 1):
+        text = "".join(t if isinstance(t, str) else str(t.get("v", "")) for t in c.get("text", []))
+        num = next((t.get("v") for t in c.get("text", []) if isinstance(t, dict)), None)
+        criteria.append({"id": f"c{i}", "proof": c["proof"].lower(), "text": _clean(text, 300), "threshold": num,
+                         "source": {"Used": "usage", "Worked": "results", "Buyer": "talk"}[c["proof"]],
+                         "from": {"source": f"call_{today}_kickoff.txt", "line": c.get("line"), "quote": _clean(c.get("quote"), 300)},
+                         "meta": _clean(c.get("meta"), 300), "short": _clean(text, 40)})
+        if c["proof"] == "Buyer":
+            criteria[-1]["kind"] = "approval"
+            criteria[-1]["person"] = _clean(p["buyer"])
+
+    cfg = {"id": pid, "status": "starting", "industry": _clean(p.get("industry")),
+           "startup": _clean(p["startup"]), "partner": _clean(p["partner"]), "product": _clean(p["product"]),
+           "title": f"{_clean(p['startup'])} at {_clean(p['partner'])}",
+           "summary": f"{weeks}-week pilot of {_clean(p['product'])} for {n} {_clean(p['people'])}.",
+           "card": {"label": _clean(p["product"])},
+           "start": start.isoformat(), "ends": decide.isoformat(), "length": weeks, "n": n,
+           "founder": _clean(p["founder"]),
+           "champion": {"name": _clean(p["champ"]), "role": _clean(p.get("champRole")).lower()},
+           "budget_owner": {"name": _clean(p["buyer"]), "role": _clean(p.get("buyerRole")).lower()},
+           "locked": {"date": today, "by": [_clean(body.get("signature") or p["founder"]), _clean(p["champ"])]},
+           "vocab": {"people": _clean(p["people"])},
+           "columns": {k: {f: _clean(v) for f, v in (m or {}).items()} for k, m in (body.get("columns") or {}).items()},
+           "weeks": [], "planned": [{"n": w + 1, "start": (start + timedelta(days=7 * w)).isoformat(),
+                                     "end": (start + timedelta(days=7 * w + 6)).isoformat()} for w in range(weeks)],
+           "criteria": criteria}
+
+    d = DATA / pid
+    (d / "sources").mkdir(parents=True)
+    (d / "pilot.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
+    (d / "sources" / f"call_{today}_kickoff.txt").write_text(notes, encoding="utf-8")
+    for f in body.get("files") or []:
+        name = re.sub(r"[^\w.\-]", "_", str(f.get("name") or ""))[:80]
+        if name.endswith(".csv") and f.get("text"):
+            (d / "sources" / name).write_text(str(f["text"])[:2_000_000], encoding="utf-8")
+    return {"id": pid, "title": cfg["title"], "start": cfg["start"], "ends": cfg["ends"], "first_review": (start + timedelta(days=7)).isoformat()}

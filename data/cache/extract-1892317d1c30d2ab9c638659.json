@@ -1,0 +1,51 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 967,
+ "answer": {
+  "claims": [
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 6,
+    "quote": "Would under fifteen minutes be a fair target?",
+    "criterion": "c1",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 7,
+    "quote": "If it's under fifteen minutes, the managers will love you.",
+    "criterion": "c1",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 8,
+    "quote": "And how many of the six managers need to actually use it each week?",
+    "criterion": "c2",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 9,
+    "quote": "Four out of six would convince me.",
+    "criterion": "c2",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 14,
+    "quote": "Who decides on a rollout after six weeks?",
+    "criterion": "c4",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 15,
+    "quote": "Marc Dubois, our operations director.",
+    "criterion": "c4",
+    "stance": "context"
+   }
+  ]
+ }
+}

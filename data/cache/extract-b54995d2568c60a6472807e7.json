@@ -1,0 +1,58 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "tokens": 3079,
+ "answer": {
+  "claims": [
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 5,
+    "quote": "Right now each manager spends about two hours on the weekly schedule.",
+    "criterion": "c1",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 7,
+    "quote": "If it's under fifteen minutes, the managers will love you.",
+    "criterion": "c1",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 9,
+    "quote": "Four out of six would convince me.",
+    "criterion": "c2",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 13,
+    "quote": "Fifteen percent would be big.",
+    "criterion": "c3",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 15,
+    "quote": "Marc Dubois, our operations director.",
+    "criterion": "c4",
+    "stance": "context"
+   },
+   {
+    "source": "email_2026-11-27_lea-martin.txt",
+    "line": 8,
+    "quote": "Fifteen is not realistic in December.",
+    "criterion": "c3",
+    "stance": "context"
+   },
+   {
+    "source": "email_2026-11-27_lea-martin.txt",
+    "line": 9,
+    "quote": "Marc is in Paris until mid-December, so the rollout conversation will have to wait a little.",
+    "criterion": "c4",
+    "stance": "contradicts"
+   }
+  ]
+ }
+}

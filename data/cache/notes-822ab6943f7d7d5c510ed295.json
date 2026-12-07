@@ -1,0 +1,9 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "tokens": 1103,
+ "answer": {
+  "analysis": "The current week shows a change of -13.3% for after‑hours charting, which does not meet the -30% threshold. This is a smaller decline than the previous week’s -15.0%, indicating a modest improvement but still far from the target.",
+  "weakest": "The analysis is limited to only two weeks of data, so it cannot confirm whether the modest improvement is sustained or part of a larger pattern."
+ }
+}

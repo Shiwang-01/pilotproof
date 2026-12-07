@@ -1,0 +1,8 @@
+# Email from Ben Carter to Maya Chen
+# Tuesday 1 December 2026, 19:48
+# Subject: Notes not pasting into the chart
+From: Ben Carter
+Hi Maya,
+Since the records system update on 24 November, the notes don't paste into the chart anymore.
+Most of us at Harbor have gone back to typing until that's fixed.
+Ben

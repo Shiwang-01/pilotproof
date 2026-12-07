@@ -1,0 +1,9 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "tokens": 904,
+ "answer": {
+  "analysis": "The median schedule time this week was 16.0 min, exceeding the 15 min threshold, so the criterion was not met. Only five managers were measured, so the result reflects a small sample.",
+  "weakest": "The data only includes the median for five managers and does not show the full distribution or reasons for the delay, limiting confidence in the conclusion."
+ }
+}

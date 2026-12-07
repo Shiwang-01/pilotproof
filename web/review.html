@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PilotProof</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/pilots.css?v=7">
+<link rel="stylesheet" href="/review.css?v=11">
+</head>
+<body>
+<header class="appbar">
+  <a class="logo" href="/"><span class="mark"></span>PilotProof</a>
+  <nav aria-label="App"><a href="/pilots.html" aria-current="page">Pilots</a><button class="navbtn" type="button" data-open="trace">Run log</button></nav>
+</header>
+
+<p class="loading" id="loading">Loading the review…</p>
+<main class="rv" id="review" hidden>
+  <div class="rv-head" id="head"></div>
+  <div class="rv-body">
+    <div class="rv-main" id="main"></div>
+    <aside class="rv-rail" id="rail" aria-label="To sign this week"></aside>
+  </div>
+  <footer class="foot"><span>Sample data. “Mark as sent” only records the update. PilotProof never emails anyone.</span><button class="linkbtn" type="button" id="resetdemo">Reset this sample</button></footer>
+</main>
+
+<div class="scrim" data-close></div>
+<aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dhead">
+  <header><h3 id="dhead">Source</h3><button class="ghost" data-close type="button">Close</button></header>
+  <div class="content" id="dcontent"></div>
+</aside>
+
+<script src="/chart.js?v=23"></script>
+<script src="/review.js?v=12"></script>
+</body>
+</html>

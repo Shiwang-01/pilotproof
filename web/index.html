@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PilotProof: get out of pilot purgatory</title>
+<meta name="description" content="Every week, PilotProof checks what your design partner says against what your usage data shows, so you know whether the pilot worked before the decision meeting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=23">
+<link rel="stylesheet" href="/landing.css?v=22">
+</head>
+<body class="site">
+<header class="top">
+  <a class="brand" href="/">PilotProof</a>
+  <nav class="links" aria-label="Sections"><a href="#decides">What decides a pilot</a><a href="#week">How a week works</a><a href="#safeguards">Safeguards</a></nav>
+  <div class="spacer"></div>
+  <a class="act primary" href="/notebook.html?pilot=maison-lumiere">Open a sample review</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap intro">
+      <h1>Get out of pilot purgatory.</h1>
+      <p class="lead">Every week, PilotProof checks what your design partner <em>says</em> against what your usage data <em>shows</em>. You walk into the decision meeting knowing whether the pilot worked, and you sign the call yourself.</p>
+    </div>
+
+    <div class="wrap">
+      <div class="stage" id="stage" aria-live="polite">
+        <div class="tabs" role="tablist" aria-label="Sample pilots" id="tabs"></div>
+        <div class="split">
+          <div class="pane said-pane">
+            <span class="plabel">Said</span>
+            <blockquote class="big-quote" id="g-quote">&nbsp;</blockquote>
+            <p class="cite" id="g-cite">&nbsp;</p>
+          </div>
+          <div class="seam"><span class="verdict" id="g-verdict">…</span></div>
+          <div class="pane shown-pane">
+            <span class="plabel">Shown</span>
+            <p class="cap" id="g-cap">&nbsp;</p>
+            <div class="chartbox" id="g-chart"></div>
+          </div>
+        </div>
+        <div class="stage-foot">
+          <p><span class="who-label">Agent</span><span id="g-rec">&nbsp;</span></p>
+          <a class="act" id="g-open" href="/notebook.html">Open this review</a>
+        </div>
+      </div>
+      <p class="legend"><span><i class="sw solid"></i>Confirmed in the data</span><span><i class="sw hatch"></i>Unknown: data missing, shown as a range, never as zero</span><span><i class="sw target"></i>Agreed target</span></p>
+    </div>
+  </section>
+
+  <section class="band" id="decides" aria-labelledby="decides-h">
+    <div class="wrap decides">
+      <div>
+        <h2 id="decides-h">Pilots convert when three things are agreed in writing. PilotProof checks all three, every week.</h2>
+        <dl class="three">
+          <div><dt>Success criteria</dt><dd>Each criterion is measured against the exports, with a range wherever data is missing.</dd></div>
+          <div><dt>The economic buyer</dt><dd>The person with the budget has to agree in writing. Being mentioned in a call doesn't count.</dd></div>
+          <div><dt>The decision date</dt><dd>Every week is a step toward one meeting. You see which checks are slipping while there's still time.</dd></div>
+        </dl>
+      </div>
+      <figure class="tl-figure">
+        <figcaption id="tl-cap">The pilot so far</figcaption>
+        <div id="tl"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap section" id="week" aria-labelledby="week-h">
+    <h2 id="week-h">How a week works</h2>
+    <ol class="steps3">
+      <li><h3>Add the week's evidence</h3><p>Call notes, emails and the usage export. The criteria you agreed at kickoff are already loaded.</p></li>
+      <li><h3>Review the findings</h3><p>Each finding sets a quote against the data, with the agent's confidence and the weakest point in its reasoning.</p></li>
+      <li><h3>Decide and sign</h3><p>Your decision and your words become the update to your champion, locked to the exact sources you reviewed.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap section" id="safeguards" aria-labelledby="safe-h">
+    <h2 id="safe-h">Safeguards</h2>
+    <dl class="safe">
+      <div><dt>Numbers come from code</dt><dd>A model finds quotes and drafts notes. Any number it writes that isn't in the computed data is rejected.</dd></div>
+      <div><dt>Missing data is a range</dt><dd>Gaps are never counted as zero. The finding is marked unproven until the data arrives.</dd></div>
+      <div><dt>Quotes are exact</dt><dd>Every quote is matched word for word and opens the line it came from.</dd></div>
+      <div><dt>Your words, unchanged</dt><dd>The customer update is built only from your decisions and the reasons you type.</dd></div>
+      <div><dt>Nothing is sent for you</dt><dd>PilotProof never emails anyone. An update can only be marked as sent after you sign.</dd></div>
+      <div><dt>Signed reviews are locked</dt><dd>Late evidence opens a dated follow-up linked to the original. The signed review never changes.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Built for the HETIC “AI Agents for Founders” challenge. Runs on free Gemini and Groq models, with an offline fallback. Sample pilots use made-up companies and data.</span>
+</footer>
+<script src="/chart.js?v=23"></script>
+<script src="/landing.js?v=20"></script>
+</body>
+</html>

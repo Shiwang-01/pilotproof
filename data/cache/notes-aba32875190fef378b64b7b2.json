@@ -1,0 +1,9 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "tokens": 1147,
+ "answer": {
+  "analysis": "This week after‑hours charting shows a change of -13.3% against the October baseline. The target was a change of -30%, so the criterion is not met and the week’s figure is less negative than the previous week’s -15.0%, indicating a move away from the goal.",
+  "weakest": "The data only provides percentage change without absolute volume, so we cannot assess the scale of the shortfall or underlying causes."
+ }
+}

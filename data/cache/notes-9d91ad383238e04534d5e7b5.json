@@ -1,0 +1,9 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 745,
+ "answer": {
+  "analysis": "For week 2, confirmed active doctors fell to 5 out of 8, missing the target of 6. Elm Street had 4 of 4 active, while Harbor had 1 of 4 active.",
+  "weakest": "This data cannot show why activity at Harbor dropped to 1 doctor while Elm Street remained steady at 4 doctors."
+ }
+}

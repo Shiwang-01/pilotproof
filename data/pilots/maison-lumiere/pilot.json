@@ -1,0 +1,146 @@
+{
+  "id": "maison-lumiere",
+  "sample": true,
+  "industry": "Restaurants",
+  "startup": "Relève",
+  "partner": "Maison Lumière",
+  "title": "Relève at Maison Lumière",
+  "summary": "Six-week pilot of AI shift scheduling across three bistros in Lyon.",
+  "card": {
+    "label": "Restaurant group · AI shift scheduling",
+    "story": "The head chef says the whole team loves the app. But two days of one bistro’s usage data are missing.",
+    "teaches": "Missing data is a range, not a zero. The agent says “unclear” and asks for the data instead of guessing."
+  },
+  "ends": "2027-01-08",
+  "founder": "Shiwang Gupta",
+  "champion": {
+    "name": "Léa Martin",
+    "role": "head chef",
+    "site": "Vieux-Lyon"
+  },
+  "budget_owner": {
+    "name": "Marc Dubois",
+    "role": "operations director"
+  },
+  "locked": {
+    "date": "2026-11-13",
+    "by": [
+      "Shiwang Gupta",
+      "Léa Martin"
+    ]
+  },
+  "vocab": {
+    "person": "manager",
+    "people": "managers",
+    "site": "bistro",
+    "sites": "bistros",
+    "action": "built a schedule"
+  },
+  "usage": {
+    "file": "usage.csv",
+    "user": "manager",
+    "count": "schedules_built",
+    "site": "site"
+  },
+  "sites": {
+    "Vieux-Lyon": [
+      "vl-1",
+      "vl-2"
+    ],
+    "Part-Dieu": [
+      "pd-1",
+      "pd-2"
+    ],
+    "Croix-Rousse": [
+      "cr-1",
+      "cr-2"
+    ]
+  },
+  "closures": [
+    {
+      "site": "Croix-Rousse",
+      "date": "2026-11-30",
+      "reason": "boiler repair"
+    }
+  ],
+  "weeks": [
+    {
+      "n": 1,
+      "start": "2026-11-16",
+      "end": "2026-11-22"
+    },
+    {
+      "n": 2,
+      "start": "2026-11-23",
+      "end": "2026-11-29"
+    },
+    {
+      "n": 3,
+      "start": "2026-11-30",
+      "end": "2026-12-06"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "c1",
+      "proof": "worked",
+      "kind": "median_below",
+      "text": "Managers build the weekly schedule in under 15 minutes",
+      "source": "usage.csv",
+      "column": "build_minutes",
+      "threshold": 15,
+      "unit": "min",
+      "meta": "Baseline 2 hours. Source: in-app timer.",
+      "short": "Schedule time"
+    },
+    {
+      "id": "c2",
+      "proof": "used",
+      "kind": "active_weekly",
+      "text": "At least 4 of the 6 site managers use it every week",
+      "source": "usage.csv",
+      "threshold": 4,
+      "definition": "building at least one schedule that week",
+      "meta": "Active means building at least one schedule that week. Source: usage export.",
+      "short": "Managers using it",
+      "keywords": [
+        "loves it",
+        "haven't really checked",
+        "off sick",
+        "managers need to actually use"
+      ]
+    },
+    {
+      "id": "c3",
+      "proof": "worked",
+      "kind": "pct_change_below",
+      "text": "Overtime hours down 10% against the September baseline",
+      "source": "payroll.csv",
+      "column": "overtime_hours",
+      "baseline": 120.0,
+      "threshold": -10,
+      "meta": "Source: payroll export.",
+      "amendments": [
+        {
+          "date": "2026-12-01",
+          "field": "threshold",
+          "from": "15%",
+          "to": "10%",
+          "reason": "Léa asked for a target that fits the holiday season.",
+          "by": "SG"
+        }
+      ],
+      "short": "Overtime"
+    },
+    {
+      "id": "c4",
+      "proof": "approved",
+      "kind": "approval",
+      "text": "The operations director agrees rollout terms by week 6",
+      "person": "Marc Dubois",
+      "due_week": 6,
+      "meta": "Source: calls and email.",
+      "short": "Budget approval"
+    }
+  ]
+}

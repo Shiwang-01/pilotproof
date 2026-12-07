@@ -1,0 +1,143 @@
+{
+  "id": "gapscan-pembury-foods",
+  "status": "starting",
+  "industry": "",
+  "startup": "Gapscan",
+  "partner": "Pembury Foods",
+  "product": "Out-of-stock alerts",
+  "title": "Gapscan at Pembury Foods",
+  "summary": "6-week pilot of Out-of-stock alerts for 12 store managers.",
+  "card": {
+    "label": "Out-of-stock alerts"
+  },
+  "start": "2026-12-14",
+  "ends": "2027-01-29",
+  "length": 6,
+  "n": 12,
+  "founder": "Shiwang Gupta",
+  "champion": {
+    "name": "Nadia Brooks",
+    "role": "head of store operations"
+  },
+  "budget_owner": {
+    "name": "Owen Hale",
+    "role": "finance director"
+  },
+  "locked": {
+    "date": "2026-12-07",
+    "by": [
+      "Shiwang Gupta",
+      "Nadia Brooks"
+    ]
+  },
+  "vocab": {
+    "people": "store managers"
+  },
+  "columns": {
+    "usage": {
+      "file": "usage.csv",
+      "who": "manager",
+      "when": "date",
+      "use": "alerts_done"
+    },
+    "results": {
+      "file": "shelf_audit.csv",
+      "when": "week_start",
+      "top": "lines_empty",
+      "bottom": "lines_checked"
+    }
+  },
+  "weeks": [],
+  "planned": [
+    {
+      "n": 1,
+      "start": "2026-12-14",
+      "end": "2026-12-20"
+    },
+    {
+      "n": 2,
+      "start": "2026-12-21",
+      "end": "2026-12-27"
+    },
+    {
+      "n": 3,
+      "start": "2026-12-28",
+      "end": "2027-01-03"
+    },
+    {
+      "n": 4,
+      "start": "2027-01-04",
+      "end": "2027-01-10"
+    },
+    {
+      "n": 5,
+      "start": "2027-01-11",
+      "end": "2027-01-17"
+    },
+    {
+      "n": 6,
+      "start": "2027-01-18",
+      "end": "2027-01-24"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "c1",
+      "proof": "used",
+      "text": "At least 9 of the 12 store managers act on an alert every week",
+      "threshold": 9,
+      "source": "usage",
+      "from": {
+        "source": "call_2026-12-07_kickoff.txt",
+        "line": 7,
+        "quote": "Nine of twelve would be a win"
+      },
+      "meta": "Measured via weekly usage export counting distinct managers who responded to alerts.",
+      "short": "At least 9 of the 12 store managers act "
+    },
+    {
+      "id": "c2",
+      "proof": "worked",
+      "text": "Reduce the empty-shelf rate to 5% of lines within the pilot",
+      "threshold": 5,
+      "source": "results",
+      "from": {
+        "source": "call_2026-12-07_kickoff.txt",
+        "line": 11,
+        "quote": "about 8% of lines were empty"
+      },
+      "meta": "Measured by weekly results export comparing empty-shelf percentage to baseline.",
+      "short": "Reduce the empty-shelf rate to 5% of lin"
+    },
+    {
+      "id": "c3",
+      "proof": "worked",
+      "text": "Achieve cost savings that equal or exceed the pilot cost by week 6",
+      "threshold": 6,
+      "source": "results",
+      "from": {
+        "source": "call_2026-12-07_kickoff.txt",
+        "line": 9,
+        "quote": "should pay for itself"
+      },
+      "meta": "Pilot cost vs. saved revenue calculated from sales data; exact break-even week may vary.",
+      "short": "Achieve cost savings that equal or excee"
+    },
+    {
+      "id": "c4",
+      "proof": "buyer",
+      "text": "Obtain rollout sign-off from the budget owner by week 6",
+      "threshold": 6,
+      "source": "talk",
+      "from": {
+        "source": "call_2026-12-07_kickoff.txt",
+        "line": 13,
+        "quote": "Owen Hale, our finance director"
+      },
+      "meta": "Budget owner not present on the call; sign-off to be secured near the end of the 6-week pilot.",
+      "short": "Obtain rollout sign-off from the budget ",
+      "kind": "approval",
+      "person": "Owen Hale"
+    }
+  ]
+}

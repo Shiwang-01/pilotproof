@@ -1,0 +1,43 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 1105,
+ "answer": {
+  "criteria": [
+   {
+    "proof": "Used",
+    "text": "At least {n} of the 12 store managers act on an alert every week.",
+    "number": 9,
+    "number_said": true,
+    "line": 7,
+    "quote": "Nine of twelve would be a win.",
+    "meta": "Checked against a usage export.",
+    "flag": null
+   },
+   {
+    "proof": "Worked",
+    "text": "The empty-shelf rate decreases from the November baseline of 8% to below {n}% during the pilot.",
+    "number": 5,
+    "number_said": false,
+    "line": 11,
+    "quote": "Our November audit said about 8% of lines were empty at any time.",
+    "meta": "Suggested target to reduce the 8% empty-shelf rate; checked against a results export.",
+    "flag": {
+     "line": 9,
+     "quote": "Honestly, it should pay for itself.",
+     "why": "\"Pay for itself\" is a financial return goal that cannot be directly checked as a standalone metric without a specific cost-saving baseline."
+    }
+   },
+   {
+    "proof": "Buyer",
+    "text": "Owen Hale, the finance director, agrees rollout terms by the end of the {n}-week pilot.",
+    "number": 6,
+    "number_said": true,
+    "line": 2,
+    "quote": "Wednesday 9 December 2026, 14:00 to 14:40",
+    "meta": "Owen Hale was not on the call; checked against calls and emails near the end of the pilot.",
+    "flag": null
+   }
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 624,
+ "answer": {
+  "analysis": "Managers built the weekly schedule in a median of 26.0 min across n = 6 for week 1, which does not meet the threshold of 15 min.",
+  "weakest": "This data cannot show why the time exceeded the target or what specific bottlenecks managers encountered during the process."
+ }
+}

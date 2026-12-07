@@ -1,0 +1,9 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "tokens": 1033,
+ "answer": {
+  "analysis": "The share of rooms ready by 3 pm this week is 88 %, which is below the 90 % target. This represents a decline from 91 % the prior week, so the criterion is not met.",
+  "weakest": "The data only covers two consecutive weeks, so it cannot reveal whether the dip to 88 % is a temporary fluctuation or a systematic issue."
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "tokens": 2289,
+ "answer": {
+  "criteria": [
+   {
+    "proof": "Used",
+    "text": "At least {n} of the 12 store managers act on an alert every week",
+    "number": 9,
+    "number_said": true,
+    "line": 7,
+    "quote": "Nine of twelve would be a win",
+    "meta": "Measured via weekly usage export counting distinct managers who responded to alerts.",
+    "flag": null
+   },
+   {
+    "proof": "Worked",
+    "text": "Reduce the empty‑shelf rate to {n}% of lines within the pilot",
+    "number": 5,
+    "number_said": false,
+    "line": 11,
+    "quote": "about 8% of lines were empty",
+    "meta": "Measured by weekly results export comparing empty‑shelf percentage to baseline.",
+    "flag": null
+   },
+   {
+    "proof": "Worked",
+    "text": "Achieve cost savings that equal or exceed the pilot cost by week {n}",
+    "number": 6,
+    "number_said": false,
+    "line": 9,
+    "quote": "should pay for itself",
+    "meta": "Pilot cost vs. saved revenue calculated from sales data; exact break‑even week may vary.",
+    "flag": {
+     "line": 9,
+     "quote": "should pay for itself",
+     "why": "The statement is vague and does not specify a measurable financial target or timeframe."
+    }
+   },
+   {
+    "proof": "Buyer",
+    "text": "Obtain rollout sign‑off from the budget owner by week {n}",
+    "number": 6,
+    "number_said": false,
+    "line": 13,
+    "quote": "Owen Hale, our finance director",
+    "meta": "Budget owner not present on the call; sign‑off to be secured near the end of the 6‑week pilot.",
+    "flag": null
+   }
+  ]
+ }
+}

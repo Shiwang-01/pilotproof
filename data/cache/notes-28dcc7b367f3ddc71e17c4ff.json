@@ -1,0 +1,9 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "tokens": 1517,
+ "answer": {
+  "analysis": "Priya said “Everyone's on it now,” yet only 3 of the 8 doctors recorded usage this week, so the criterion of 6 weekly users is not met. Usage has fallen from 7 doctors in week 1 to 5 in week 2 and now 3 in week 3, showing a clear downward trend, and the data are complete.",
+  "weakest": "Ben Carter wrote “Most of us at Harbor have gone back to typing until that's fixed,” indicating site‑specific problems that may be driving the decline and are not captured by the overall doctor count."
+ }
+}

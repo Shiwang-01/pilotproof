@@ -1,0 +1,72 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 1585,
+ "answer": {
+  "claims": [
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 6,
+    "quote": "Would under five minutes per note be a fair target?",
+    "criterion": "c2",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 7,
+    "quote": "Under five would be wonderful.",
+    "criterion": "c2",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 9,
+    "quote": "Six of eight.",
+    "criterion": "c1",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 13,
+    "quote": "Thirty percent would change how people feel about the job.",
+    "criterion": "c3",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-12-03_priya-shah.txt",
+    "line": 5,
+    "quote": "Everyone's on it now",
+    "criterion": "c1",
+    "stance": "supports"
+   },
+   {
+    "source": "call_2026-12-03_priya-shah.txt",
+    "line": 7,
+    "quote": "Harbor I don't see much of, honestly.",
+    "criterion": "c1",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-12-03_priya-shah.txt",
+    "line": 9,
+    "quote": "He wants to see the numbers first.",
+    "criterion": "c4",
+    "stance": "context"
+   },
+   {
+    "source": "email_2026-11-30_tom-reyes.txt",
+    "line": 6,
+    "quote": "I'd want to see most of the doctors using it before I can commit budget for all of them.",
+    "criterion": "c4",
+    "stance": "context"
+   },
+   {
+    "source": "email_2026-12-01_ben-carter.txt",
+    "line": 7,
+    "quote": "Most of us at Harbor have gone back to typing until that's fixed.",
+    "criterion": "c1",
+    "stance": "contradicts"
+   }
+  ]
+ }
+}

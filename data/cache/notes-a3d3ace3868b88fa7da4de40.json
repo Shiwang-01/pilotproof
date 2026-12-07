@@ -1,0 +1,9 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 753,
+ "answer": {
+  "analysis": "Tom Reyes states in his own words, \"I'd want to see most of the doctors using it before I can commit budget for all of them.\" The current status is unverified at week 3 out of 6, leaving 3 weeks left.",
+  "weakest": "Tom Reyes states, \"Let's talk once the pilot numbers are in,\" which matters because it indicates budget commitment is contingent on final metrics rather than the current timeline."
+ }
+}

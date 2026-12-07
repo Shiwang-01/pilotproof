@@ -1,0 +1,9 @@
+# Call with Sam Patel, engineering manager, Payments API
+# Thursday 3 December 2026, 15:00 to 15:20
+# Participants: Leo Martins (Shipcheck), Sam Patel (Northwind Payments)
+Leo: How did this week go?
+Sam: The team really likes it. A couple of people on Platform still prefer reviewing by hand, which is fine.
+Leo: Any problems we should know about?
+Sam: One false alarm on a config change, nothing serious.
+Leo: Has Dana had a chance to look at the security review?
+Sam: She has, she's emailing you today.

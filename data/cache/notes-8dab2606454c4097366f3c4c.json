@@ -1,0 +1,9 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 642,
+ "answer": {
+  "analysis": "Managers spent a median of 16.0 min to build the weekly schedule across n = 5 managers, missing the 15 min threshold in week 2. This is based on 5 data points, and the status is currently not met.",
+  "weakest": "This data cannot show why managers took longer than expected to build the schedule or whether specific operational hurdles caused the delay."
+ }
+}

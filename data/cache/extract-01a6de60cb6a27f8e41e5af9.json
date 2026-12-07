@@ -1,0 +1,23 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 954,
+ "answer": {
+  "claims": [
+   {
+    "source": "call_2026-12-03_elena-ruiz.txt",
+    "line": 5,
+    "quote": "The whole team uses it every shift.",
+    "criterion": "c1",
+    "stance": "supports"
+   },
+   {
+    "source": "email_2026-11-27_marcus-bell.txt",
+    "line": 4,
+    "quote": "Approved for all three hotels from January",
+    "criterion": "c3",
+    "stance": "supports"
+   }
+  ]
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "tokens": 3957,
+ "answer": {
+  "claims": [
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 5,
+    "quote": "Right now each manager spends about two hours on the weekly schedule.",
+    "criterion": "c1",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 7,
+    "quote": "If it's under fifteen minutes, the managers will love you.",
+    "criterion": "c1",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 9,
+    "quote": "Four out of six would convince me. Six would be a dream.",
+    "criterion": "c2",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 11,
+    "quote": "Overtime is killing us. In September we averaged about 120 hours a week across the three sites.",
+    "criterion": "c3",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 13,
+    "quote": "Fifteen percent would be big.",
+    "criterion": "c3",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 15,
+    "quote": "Marc Dubois, our operations director. He holds the budget, I can only recommend.",
+    "criterion": "c4",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 17,
+    "quote": "I'll try to get him in.",
+    "criterion": "c4",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-12-03_lea-martin.txt",
+    "line": 9,
+    "quote": "Saturday took me ten minutes.",
+    "criterion": "c1",
+    "stance": "supports"
+   },
+   {
+    "source": "call_2026-12-03_lea-martin.txt",
+    "line": 11,
+    "quote": "Croix-Rousse I haven't really checked, they had the boiler thing.",
+    "criterion": "c1",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-12-03_lea-martin.txt",
+    "line": 13,
+    "quote": "nobody wants to go back to the spreadsheet.",
+    "criterion": "c2",
+    "stance": "supports"
+   },
+   {
+    "source": "call_2026-12-03_lea-martin.txt",
+    "line": 15,
+    "quote": "He's travelling a lot this month. I'll ask.",
+    "criterion": "c4",
+    "stance": "context"
+   },
+   {
+    "source": "email_2026-11-27_lea-martin.txt",
+    "line": 8,
+    "quote": "Fifteen is not realistic in December.",
+    "criterion": "c3",
+    "stance": "context"
+   },
+   {
+    "source": "email_2026-11-27_lea-martin.txt",
+    "line": 9,
+    "quote": "Marc is in Paris until mid-December, so the rollout conversation will have to wait a little.",
+    "criterion": "c4",
+    "stance": "contradicts"
+   }
+  ]
+ }
+}

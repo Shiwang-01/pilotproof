@@ -1,0 +1,23 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "tokens": 2064,
+ "answer": {
+  "claims": [
+   {
+    "source": "call_2026-11-13_kickoff.txt",
+    "line": 5,
+    "quote": "A pull request waits about nine hours for its first review today.",
+    "criterion": "c2",
+    "stance": "contradicts"
+   },
+   {
+    "source": "email_2026-12-03_dana-okafor.txt",
+    "line": 7,
+    "quote": "I approve rollout to all 40 engineers at the quoted price, starting in January, subject to the final week's numbers holding.",
+    "criterion": "c4",
+    "stance": "supports"
+   }
+  ]
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "tokens": 2558,
+ "answer": {
+  "claims": [
+   {
+    "source": "call_2026-12-07_kickoff.txt",
+    "line": 7,
+    "quote": "Nine of twelve would be a win.",
+    "criterion": "c1",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-12-07_kickoff.txt",
+    "line": 11,
+    "quote": "Our November audit said about 8% of lines were empty at any time.",
+    "criterion": "c2",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-12-07_kickoff.txt",
+    "line": 9,
+    "quote": "Honestly, it should pay for itself.",
+    "criterion": "c3",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-12-07_kickoff.txt",
+    "line": 13,
+    "quote": "Owen Hale, our finance director.",
+    "criterion": "c4",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-12-20_weekly-call-gapscan-pilot-at-pembury-foo.txt",
+    "line": 5,
+    "quote": "Really well, the managers love the alerts.",
+    "criterion": "c1",
+    "stance": "supports"
+   },
+   {
+    "source": "call_2026-12-20_weekly-call-gapscan-pilot-at-pembury-foo.txt",
+    "line": 6,
+    "quote": "Two stores were short-staffed, so they didn't get to them every day.",
+    "criterion": "c1",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-12-20_weekly-call-gapscan-pilot-at-pembury-foo.txt",
+    "line": 8,
+    "quote": "Not yet, I'll show him the numbers after week three.",
+    "criterion": "c4",
+    "stance": "context"
+   }
+  ]
+ }
+}

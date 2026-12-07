@@ -1,0 +1,9 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 764,
+ "answer": {
+  "analysis": "Tom Reyes stated in his own words, \"I'd want to see most of the doctors using it before I can commit budget for all of them.\" With 3 weeks left of the 6 pilot weeks, the practice administrator has not yet agreed budget for all doctors.",
+  "weakest": "Tom Reyes stated, \"Let's talk once the pilot numbers are in,\" which matters because it leaves open the possibility of budget approval after the pilot period concludes."
+ }
+}

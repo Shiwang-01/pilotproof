@@ -1,0 +1,9 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 707,
+ "answer": {
+  "analysis": "In week 1, operations director Marc Dubois has not agreed rollout terms yet, with 5 weeks left in the 6 week pilot. Léa notes that Marc Dubois, our operations director. He holds the budget, I can only recommend., meaning budget authority sits with him. No evidence of agreement is recorded so far.",
+  "weakest": "Léa stated that Marc Dubois, our operations director. He holds the budget, I can only recommend., which matters because budget control rests outside the recommender's direct influence."
+ }
+}

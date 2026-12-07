@@ -1,0 +1,39 @@
+/* Add this week: reuses the review's head, week strip and rail; adds the source boxes. */
+.intro h2{font-size:22px;margin:0 0 4px}
+.intro p{color:var(--ink2);margin:0 0 16px;max-width:64ch}
+
+.src-card .st{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.src-card h3,.run h3{font-size:17px;margin:0}
+.for{font-size:14px;color:var(--ink2);margin:0 0 10px}
+.hint{font-size:13.5px;color:var(--mute);margin:6px 0 10px}
+.tag{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#ECECE7;color:var(--ink2)}
+.tag.ok{background:#E3F1E8;color:var(--good)} .tag.warn{background:#F7EADB;color:var(--warn)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.ok-line{font-size:14px;margin:4px 0 12px}
+.ok-line code,.mismatch code{font:500 13px var(--mono);background:#F1F1EC;padding:1px 5px;border-radius:4px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:460px}
+.day{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12.5px;color:var(--ink2)}
+.day .c{width:100%;height:14px}
+.day b{font-weight:600;color:var(--ink)} .day small{color:var(--mute)}
+.day.gap b{color:var(--warn)}
+.key-line{display:flex;gap:16px;font-size:12.5px;color:var(--mute);margin:8px 0 0}
+.key-line span{display:flex;align-items:center;gap:6px} .key-line .c{width:12px;height:12px}
+.facts{font-size:14px;margin:10px 0 0}
+.gapnote{font-size:14px;margin:8px 0 0;padding:9px 12px;border-left:3px solid var(--warn);background:#FBF4EC;border-radius:0 6px 6px 0}
+.mismatch{padding:10px 12px;border-left:3px solid var(--warn);background:#FBF4EC;border-radius:0 6px 6px 0;font-size:14px}
+.mismatch p{margin:0 0 8px}
+.mismatch .fields{display:flex;flex-wrap:wrap;gap:10px 18px}
+.mismatch label{display:flex;align-items:center;gap:8px;font:500 13px var(--mono)}
+.mismatch select{height:32px;border:1.5px solid #CFCFC9;border-radius:6px;background:#fff;padding:0 6px;font:500 13px var(--mono)}
+.talk{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:6px}
+.talk li{display:flex;gap:12px;align-items:baseline;font-size:14px;padding:7px 10px;background:#F6F6F2;border-radius:6px}
+.talk li span{color:var(--mute);font-size:13px} .talk li .linkbtn{margin-left:auto;font-size:13px}
+.paste{margin:8px 0 0} .paste summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--ink2)}
+.paste textarea{margin:8px 0}
+.run .runrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.run .btn{margin:0} .run .btn:disabled{opacity:.4;cursor:not-allowed}
+.run .why{font-size:13.5px;color:var(--mute)}
+.steps{margin:14px 0 0;padding-left:20px;font-size:14px;color:var(--mute);display:grid;gap:4px}
+.steps li.done{color:var(--ink)} .steps li.done::marker{color:var(--good)}
+.pill.none{background:none;color:var(--ink2);box-shadow:inset 0 0 0 1.5px #BDBDB7}
+.cs{font-size:12.5px;color:var(--mute)}

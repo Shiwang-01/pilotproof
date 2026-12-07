@@ -1,0 +1,44 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 848,
+ "answer": {
+  "claims": [
+   {
+    "source": "call_2026-10-19_kickoff.txt",
+    "line": 5,
+    "quote": "Rooms ready on time",
+    "criterion": "c2",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-10-19_kickoff.txt",
+    "line": 7,
+    "quote": "Twenty of our twenty-four would tell me it's stuck",
+    "criterion": "c1",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-10-19_kickoff.txt",
+    "line": 9,
+    "quote": "About 82% across the three hotels. I'd want 90%",
+    "criterion": "c2",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-10-19_kickoff.txt",
+    "line": 11,
+    "quote": "Marcus Bell, our finance director",
+    "criterion": "c3",
+    "stance": "context"
+   },
+   {
+    "source": "call_2026-11-05_elena-ruiz.txt",
+    "line": 5,
+    "quote": "They picked it up fast",
+    "criterion": "c1",
+    "stance": "supports"
+   }
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 656,
+ "answer": {
+  "analysis": "The after-hours charting shows a change of -15.0%, which does not meet the threshold of -30%. This follows a previous change of -20.0% in week 2, indicating that the metric is moving further away from the target.",
+  "weakest": "This data cannot show why the after-hours charting changed between weeks, leaving the underlying drivers of the trend unclear."
+ }
+}

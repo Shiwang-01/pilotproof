@@ -1,0 +1,9 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 637,
+ "answer": {
+  "analysis": "For week 1, the empty-shelf rate is 7.0%, which means the target of at most 5% is not met.",
+  "weakest": "This data cannot show why the rate remains above the target level, leaving the underlying cause unmeasured."
+ }
+}

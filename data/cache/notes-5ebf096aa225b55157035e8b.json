@@ -1,0 +1,9 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 595,
+ "answer": {
+  "analysis": "We have no evidence for Tom Reyes, practice administrator, agreeing budget for all doctors in week 1. There are 5 weeks left out of 6 in the pilot.",
+  "weakest": "This data cannot show whether Tom Reyes, practice administrator, will agree budget in the remaining 5 weeks."
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "tokens": 947,
+ "answer": {
+  "analysis": "There is no evidence that the finance director, Marcus Bell, has signed off by week 4, and he still needs the November numbers in writing before approving. With two weeks remaining, the sign‑off is still pending and the required written numbers have not been confirmed as delivered.",
+  "weakest": "Maya asked, \"Has Marcus seen the numbers yet?\" indicating uncertainty about whether the necessary data has been provided, which is the key missing piece for sign‑off."
+ }
+}

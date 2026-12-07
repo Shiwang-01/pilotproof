@@ -1,0 +1,9 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "tokens": 1079,
+ "answer": {
+  "analysis": "This week the after‑hours charting shows a change of -15% against the October baseline. The threshold for success is a change of -30%, so the criterion is not met. Compared with the previous week’s change of -20%, the metric has improved but remains above the target.",
+  "weakest": "The data only provides percentage changes and does not reveal the underlying volume or drivers, so we cannot determine why the metric is still above the threshold."
+ }
+}

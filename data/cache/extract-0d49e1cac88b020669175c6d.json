@@ -1,0 +1,23 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "tokens": 781,
+ "answer": {
+  "claims": [
+   {
+    "source": "call_2026-11-05_elena-ruiz.txt",
+    "line": 5,
+    "quote": "They picked it up fast",
+    "criterion": "c1",
+    "stance": "supports"
+   },
+   {
+    "source": "call_2026-11-19_elena-ruiz.txt",
+    "line": 5,
+    "quote": "Marcus wants the November numbers before he signs anything",
+    "criterion": "c3",
+    "stance": "context"
+   }
+  ]
+ }
+}

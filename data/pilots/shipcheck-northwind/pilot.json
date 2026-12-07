@@ -1,0 +1,138 @@
+{
+  "id": "shipcheck-northwind",
+  "sample": true,
+  "industry": "Software",
+  "startup": "Shipcheck",
+  "partner": "Northwind Payments",
+  "title": "Shipcheck at Northwind Payments",
+  "summary": "Six-week pilot of AI code review with twelve engineers across three teams at a payments company in London.",
+  "card": {
+    "label": "Payments company · AI code review",
+    "story": "Usage, speed and bug numbers all hit their targets, and the budget owner approves in writing.",
+    "teaches": "The agent isn't a pessimist. When every goal is backed by a source, it says so and leaves rollout to you."
+  },
+  "ends": "2027-01-08",
+  "founder": "Leo Martins",
+  "champion": {
+    "name": "Sam Patel",
+    "role": "engineering manager",
+    "site": "Payments API"
+  },
+  "budget_owner": {
+    "name": "Dana Okafor",
+    "role": "VP of engineering"
+  },
+  "locked": {
+    "date": "2026-11-13",
+    "by": [
+      "Leo Martins",
+      "Sam Patel"
+    ]
+  },
+  "vocab": {
+    "person": "engineer",
+    "people": "engineers",
+    "site": "team",
+    "sites": "teams",
+    "action": "ran a review"
+  },
+  "usage": {
+    "file": "usage.csv",
+    "user": "engineer",
+    "count": "reviews_run",
+    "site": "team"
+  },
+  "sites": {
+    "Payments API": [
+      "eng-1",
+      "eng-2",
+      "eng-3",
+      "eng-4"
+    ],
+    "Mobile": [
+      "eng-5",
+      "eng-6",
+      "eng-7",
+      "eng-8"
+    ],
+    "Platform": [
+      "eng-9",
+      "eng-10",
+      "eng-11",
+      "eng-12"
+    ]
+  },
+  "closures": [],
+  "weeks": [
+    {
+      "n": 1,
+      "start": "2026-11-16",
+      "end": "2026-11-22"
+    },
+    {
+      "n": 2,
+      "start": "2026-11-23",
+      "end": "2026-11-29"
+    },
+    {
+      "n": 3,
+      "start": "2026-11-30",
+      "end": "2026-12-06"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "c1",
+      "proof": "used",
+      "kind": "active_weekly",
+      "short": "Engineers using it",
+      "text": "At least 8 of the 12 engineers use it every week",
+      "threshold": 8,
+      "keywords": [
+        "really likes it",
+        "prefer reviewing by hand"
+      ],
+      "meta": "Active means running at least one review with it that week. Source: usage export."
+    },
+    {
+      "id": "c2",
+      "proof": "worked",
+      "kind": "median_below",
+      "short": "Time to first review",
+      "text": "Pull requests get a first review in under 4 hours",
+      "column": "review_hours",
+      "threshold": 4,
+      "unit": "hours",
+      "keywords": [
+        "hours",
+        "faster"
+      ],
+      "meta": "Baseline about 9 hours. Source: code host export."
+    },
+    {
+      "id": "c3",
+      "proof": "worked",
+      "kind": "pct_change_below",
+      "short": "Bugs reaching production",
+      "text": "Bugs reaching production down 20% against the Q3 baseline",
+      "column": "prod_bugs",
+      "site_column": "team",
+      "baseline": 10.0,
+      "threshold": -20,
+      "keywords": [
+        "bugs"
+      ],
+      "meta": "Bugs per week traced to a merged pull request. Source: incident tracker."
+    },
+    {
+      "id": "c4",
+      "proof": "approved",
+      "kind": "approval",
+      "short": "Budget approval",
+      "text": "The VP of engineering agrees rollout terms by week 6",
+      "person": "Dana Okafor",
+      "due_week": 6,
+      "meta": "Source: calls and email."
+    }
+  ]
+}
