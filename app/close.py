@@ -26,7 +26,7 @@ def _cell(c, r):
         return {"met": "good", "not met": "bad"}.get(s, "warn"), v
     v = r.get("value")
     unit = "%" if k in ("rate", "pct_change_below") else ""
-    return {"met": "good", "on track": "good", "not met": "bad"}.get(s, "warn"), "" if v is None else f"{v:g}{unit}"
+    return {"met": "good", "on track": "good", "not met": "bad"}.get(s, "warn"), "" if v is None else f"{v:.15g}{unit}"
 
 
 def _word(c, r):
@@ -61,9 +61,9 @@ def _line(c, rows, people):
     if last.get("value") is None:
         return f"No data in week {n}."
     unit = "%" if c["kind"] in ("rate", "pct_change_below") else f" {c.get('unit', '')}".rstrip()
-    s = f"{last['value']:g}{unit} in week {n}"
+    s = f"{last['value']:.15g}{unit} in week {n}"
     if vals[0] is not None and n > 1:
-        s += f", from {vals[0]:g}{unit} in week 1"
+        s += f", from {vals[0]:.15g}{unit} in week 1"
     run = 0
     for r in reversed(rows):
         if r["status"] not in ("met", "on track"):
@@ -193,7 +193,7 @@ def summary(pid):
     if unsigned:
         blocker = f"Sign week {unsigned[0]} first."
     elif len(pilot["weeks"]) < total and today < pilot["ends"]:
-        blocker = f"Decision day opens after week {total}, or on {pilot['ends']}."
+        blocker = f"Decision day opens after week {total}, or on {date.fromisoformat(pilot['ends']).strftime('%A %d %B').replace(' 0', ' ')}."
     sig = store.signature(pid, -total, "close")
     ext = None if sig else store.latest(pid, "close")       # an earlier close that extended the pilot
     if not blocker and ext and signed and max(signed) <= max(ext["page"].get("signed") or [0]):
@@ -204,7 +204,7 @@ def summary(pid):
                         "start": planned[0]["start"], "end": pilot["weeks"][-1]["end"] if pilot["weeks"] else planned[0]["end"]},
             "total": total, "reached": len(pilot["weeks"]), "signed": signed, "criteria": crit, "verdict": verdict, "weekly": weekly,
             "recommendation": _recommend(pilot, crit) if crit else None, "choices": CHOICES, "blocker": blocker,
-            "extend_from": extension_start(planned[-1]["end"], date.today()).isoformat(),
+            "planned": planned, "extend_from": extension_start(planned[-1]["end"], date.today()).isoformat(),
             "closed": sig and {"record": sig["record"], "draft": sig["draft"], "signed_at": sig["signed_at"], "fingerprint": sig["fingerprint"],
                                "sent": bool(store.sends(pid, -total))},
             "extended": ext and {"weeks": ext["record"]["extend"], "reason": ext["record"]["reason"], "by": ext["record"]["name"], "signed_at": ext["signed_at"]}}
@@ -216,7 +216,7 @@ def errors(s, rec):
         errs.append(s["blocker"])
     if rec.get("decision") not in CHOICES:
         errs.append("Choose the outcome")
-    if rec.get("decision") == "Extend the pilot" and rec.get("extend") not in (2, 3, 4):
+    if rec.get("decision") == "Extend the pilot" and (type(rec.get("extend")) is not int or rec["extend"] not in (2, 3, 4)):
         errs.append("Choose how many weeks to extend by")
     if len((rec.get("reason") or "").strip()) < 8:
         errs.append("Write your reason")

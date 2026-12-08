@@ -57,7 +57,7 @@ def engine_view(cfg: dict) -> dict:
             c["kind"] = "active_weekly"
         elif c["proof"] == "worked":
             r = cols.get("results")
-            if r and "%" in c["text"] and not re.search(r"\b(baseline|relative)\b|\bby\s+\d+(?:\.\d+)?\s*%", c["text"], re.I):
+            if r and "%" in c["text"] and not c["text"].startswith("Proposed result target:") and not re.search(r"\b(baseline|relative)\b|\bby\s+\d+(?:\.\d+)?\s*%", c["text"], re.I):
                 c.update(kind="rate", columns=r, unit="%", direction="below" if DOWN.search(c["text"]) else "above")
             else:
                 c["kind"] = "unmeasured"

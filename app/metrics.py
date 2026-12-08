@@ -138,8 +138,17 @@ def rate(c, pilot, sources, week, prev_week):
         if not mine or not b:
             return None
         return t * (100 if bottom else 1) / b, len(mine)
+    def shown(v):
+        if v is None:
+            return None
+        for digits in range(1, 16):
+            rounded = round(v, digits)
+            if (rounded > c["threshold"]) == (v > c["threshold"]) and (rounded < c["threshold"]) == (v < c["threshold"]):
+                return rounded
+        return v
+
     cur, prev = value(week), value(prev_week)
-    prev = prev[0] if prev else None
+    prev = shown(prev[0]) if prev else None
     if cur is None:
         return {"status": "no data", "value": None, "previous": prev, "threshold": c["threshold"]}
     cur, count = cur
@@ -148,11 +157,8 @@ def rate(c, pilot, sources, week, prev_week):
         hit = cur < c["threshold"] if strict else cur <= c["threshold"]
     else:
         hit = cur > c["threshold"] if strict else cur >= c["threshold"]
-    shown = round(cur, 1)
-    if shown == c["threshold"] and cur != c["threshold"]:
-        shown = round(cur, 2)                    # 5.04% must not read as 5.0% next to "Not met"
-    return {"status": "met" if hit else "not met", "value": shown, "previous": prev if prev is None else round(prev, 1), "threshold": c["threshold"],
-            "direction": c["direction"], "rows": count}
+    return {"status": "met" if hit else "not met", "value": shown(cur), "previous": prev, "threshold": c["threshold"],
+            "direction": c["direction"], "comparison": (("under" if strict else "at most") if c["direction"] == "below" else ("over" if strict else "at least")), "rows": count}
 
 
 AGREE = ("i approve", "approved", "we agree", "agreed", "sign off", "signed off", "go ahead with", "budget is confirmed", "you have the budget")

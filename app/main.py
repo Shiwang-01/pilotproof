@@ -74,8 +74,11 @@ def week_open_errors(pid, n):
     pilot = load_pilot(pid)
     if pilot.get("sample") or pilot.get("practice"):
         return []
-    end = next((w["end"] for w in pilot.get("planned") or pilot["weeks"] if w["n"] == n), None)
-    if end and date.today().isoformat() <= end:
+    ends = [w["end"] for w in pilot["weeks"] + (pilot.get("planned") or []) if w["n"] == n]
+    if not ends:
+        return ["No dates are recorded for this week."]
+    end = max(ends)
+    if date.today().isoformat() <= end:
         return [f"Week {n} ends on {date.fromisoformat(end).strftime('%A %d %B').replace(' 0', ' ')}. Sign it after that."]
     return []
 
@@ -193,7 +196,7 @@ def _shown(page, flag):
 def _row(pid):
     pilot = load_pilot(pid)
     founder = pilot.get("founder", "")
-    base = {"id": pid, "sample": bool(pilot.get("sample")), "practice": bool(pilot.get("practice")), "startup": pilot["startup"], "partner": pilot["partner"],
+    base = {"planned": pilot.get("planned") or pilot["weeks"], "id": pid, "sample": bool(pilot.get("sample")), "practice": bool(pilot.get("practice")), "startup": pilot["startup"], "partner": pilot["partner"],
             "ind": pilot.get("card", {}).get("label", "").replace(" · ", ", ") or pilot.get("product", ""),
             "owner": founder, "ends": pilot["ends"], "status": pilot.get("status", "active")}
     if pilot.get("status") == "starting":       # locked, week 1 not over: nothing to check yet

@@ -75,11 +75,11 @@ function renderHead(p) {
 }
 /* every week of the pilot: past weeks open their review and say whether they are signed */
 function weekStrip(p) {
-  const total = p.timeline ? p.timeline.total : PILOT.week, wk1 = (p.timeline && p.timeline.weeks[0]) || p.week;
+  const total = PILOT.len || p.timeline?.total || PILOT.week, wk1 = (p.timeline && p.timeline.weeks[0]) || p.week;
   const dd = PILOT.sample && !PILOT.closable ? null : h("a", { class: "wk dday" + (PILOT.state === "ended" ? " ok" : PILOT.decide ? " next" : " future"), href: `/decide.html?pilot=${encodeURIComponent(PID)}` },
     h("b", {}, "Decision"), h("span", { class: "wd" }, short(PILOT.ends)), h("span", { class: "ws" }, PILOT.state === "ended" ? "Closed" : PILOT.decide ? "Open now" : "Not open yet"));
   return h("nav", { class: "wstrip" + (dd ? " dw" : ""), "aria-label": "Weeks", style: `--cols:${total + (dd ? 1 : 0)}` }, Array.from({ length: total }, (_, i) => {
-    const n = i + 1, start = (() => { const x = d(wk1.start); x.setDate(x.getDate() + 7 * i); return x.toISOString().slice(0, 10); })();
+    const n = i + 1, start = PILOT.planned?.[i]?.start || (() => { const x = d(wk1.start); x.setDate(x.getDate() + 7 * i); return x.toISOString().slice(0, 10); })();
     const end = (() => { const x = d(start); x.setDate(x.getDate() + 6); return x.toISOString().slice(0, 10); })();
     const st = n === N ? (signed() ? "Signed" : "Draft, not signed") : WEEKS[n] === "signed" ? "Signed" : WEEKS[n] ? "Not signed" : `Starts ${short(start)}`;
     const cls = "wk" + (n === N ? " now" : "") + (WEEKS[n] === "signed" || (n === N && signed()) ? " ok" : "") + (n > PILOT.week ? " future" : "");
@@ -149,7 +149,7 @@ function dataSide(p, f, c) {
   const r = p.results[c.id] || {};
   if (c.kind === "rate" && r.value != null)
     return [h("p", { class: "dcap" }, cap(c.short || "Result")), h("p", { class: "big-fact" }, `${r.value}% in week ${p.week.n}`),
-      h("p", { class: "qual" }, `Target: ${r.direction === "below" ? "at most" : "at least"} ${r.threshold}%.` + (r.previous != null ? ` Last week: ${r.previous}%.` : "") + ` From ${r.rows} rows of the results export.`)];
+      h("p", { class: "qual" }, `Target: ${r.comparison || (r.direction === "below" ? "at most" : "at least")} ${r.threshold}%.` + (r.previous != null ? ` Last week: ${r.previous}%.` : "") + ` From ${r.rows} rows of the results export.`)];
   return [h("p", { class: "big-fact" }, c.display || cap(f.status)), h("p", { class: "qual" }, c.meta || "")];
 }
 function flagEl(p, f, i, total) {
@@ -527,7 +527,7 @@ function render() {
 (async function boot() {
   const q = new URLSearchParams(location.search);
   const pilots = await api("/pilots");
-  PILOT = pilots.find(x => x.id === q.get("pilot")) || pilots.find(x => x.week > 0);
+  PILOT = q.has("pilot") ? pilots.find(x => x.id === q.get("pilot")) : pilots.find(x => x.week > 0);
   if (!PILOT || !PILOT.week) { location.replace(`/pilots.html${PILOT ? `?show=${encodeURIComponent(PILOT.id)}` : ""}`); return; }
   PID = PILOT.id; N = Math.min(Math.max(Number(q.get("week")) || PILOT.week, 1), PILOT.week);
   W = await api(`/pilots/${PID}/weeks/${N}`);

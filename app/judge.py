@@ -95,7 +95,7 @@ def facts_for(flag, pilot, results, week):
     if c["kind"] == "rate":
         f.update({k: r.get(k) for k in ("value", "previous") if r.get(k) is not None})
         f.update({"unit": "%", "short": c.get("short", c["text"]),
-                  "target": f"{'at most' if c['direction'] == 'below' else 'at least'} {c['threshold']:g}%",
+                  "target": f"{r.get('comparison') or ('at most' if c['direction'] == 'below' else 'at least')} {c['threshold']:g}%",
                   "meaning": "value is this week's rate in %, computed from the results export; previous is last week's"})
     if c["kind"] in ("median_below", "pct_change_below"):
         keep = ("value", "previous", "n") if c["kind"] == "pct_change_below" else ("value", "previous", "baseline", "n")

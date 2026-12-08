@@ -170,10 +170,11 @@ $("#crit").addEventListener("click", e => {
 });
 $("#crit").addEventListener("input", e => {
   if (!e.target.matches(".num")) return;
-  const c = crits.find(x => x.id === e.target.dataset.c), had = openParts(c).length;
-  c.text.find(t => typeof t !== "string").v = +e.target.value;
+  const c = crits.find(x => x.id === e.target.dataset.c);
+  const token = c.text.find(t => typeof t !== "string");
+  if (token.v !== +e.target.value) c.meaning_ok = false;
+  token.v = +e.target.value;
   const box = e.target.closest(".cr");
-  if (openParts(c).length !== had) c.meaning_ok = false;   // a new number the quote doesn't back needs agreeing again
   const old = box.querySelector(".parts"), oldBox = box.querySelector(".conf");
   if (oldBox) oldBox.remove();
   if (old) old.outerHTML = partsHTML(c);
@@ -217,6 +218,9 @@ function parse(text) {
 }
 const guess = (head, re, not) => head.find(h => re.test(h) && h !== not) || head[0];
 function renderSources() {
+  for (const [k, source] of Object.entries(sources)) {
+    if (source.generated && !isPractice()) delete sources[k];
+  }
   const kept = crits.filter(c => !c.gone);
   const pick = k => { const l = kept.filter(c => c.src === k); return l.length ? l : null; };
   const want = { usage: pick("usage"), results: pick("results"), talk: true };
@@ -252,12 +256,13 @@ function srcHTML(k, s) {
       ${s.ok ? "" : `<div><button class="btn" type="button" data-ok>The columns are right</button></div>`}</div>`;
   }
   return `<div class="srcbox" data-k="${k}"><div class="st"><h3>${s.title}</h3>${tag}
-      <label class="ghost sm" style="margin-left:auto">${s.data ? "Replace file" : "Upload CSV"}<input type="file" accept=".csv,text/csv" hidden data-csv></label>
+      <label class="ghost sm" style="margin-left:auto">${s.data ? "Replace file" : "Upload CSV"}<input type="file" accept=".csv,text/csv" data-csv></label>
       ${s.data || !isPractice() ? "" : `<button class="ghost sm" type="button" data-sample>Use the sample file</button>`}</div>
       <p class="for">Proves: ${esc(proves)}</p>${body}</div>`;
 }
-function load(k, text, name) {
+function load(k, text, name, generated = false) {
   const s = sources[k], data = parse(text), h = data.head;
+  s.generated = generated;
   s.data = data; s.name = name; s.text = text; s.ok = false;
   s.m = k === "usage" ? { who: guess(h, /manager|user|person|name|email|doctor|engineer|staff/i), when: guess(h, /date|day|week/i), use: guess(h, /done|built|completed|sessions|actions|count/i) }
     : { when: guess(h, /week|date|day/i), top: guess(h, /empty|miss|out|fail|error/i), bottom: guess(h, /checked|total|lines|count/i) };
@@ -265,7 +270,7 @@ function load(k, text, name) {
 }
 $("#sources").addEventListener("click", e => {
   const box = e.target.closest(".srcbox"); if (!box) return; const k = box.dataset.k;
-  if (e.target.closest("[data-sample]")) load(k, sources[k].sample(), sources[k].file);
+  if (e.target.closest("[data-sample]")) load(k, sources[k].sample(), sources[k].file, true);
   if (e.target.closest("[data-ok]")) { sources[k].ok = true; renderSources(); err(3, ""); }
 });
 $("#sources").addEventListener("change", e => {
@@ -293,6 +298,10 @@ $("#copy").addEventListener("click", async () => {
   catch { $("#copy").textContent = "Copy failed. Select the summary and copy it."; }
 });
 $("#lock").addEventListener("click", async () => {
+  if (!isPractice() && Object.values(sources).some(s => s.generated)) {
+    go(3);
+    return err(3, "Upload your own exports for a real pilot.");
+  }
   if (!$("#champOk").checked) return err(4, `Tick the box once ${d.champ.split(" ")[0]} has agreed. Criteria nobody agreed can't settle a decision later.`);
   const sig = $("#sig").value.trim();
   if (sig.length < 3) { $("#sig").focus(); return err(4, "Sign with your full name to lock the criteria."); }

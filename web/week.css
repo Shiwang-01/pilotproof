@@ -37,3 +37,8 @@
 .steps li.done{color:var(--ink)} .steps li.done::marker{color:var(--good)}
 .pill.none{background:none;color:var(--ink2);box-shadow:inset 0 0 0 1.5px #BDBDB7}
 .cs{font-size:12.5px;color:var(--mute)}
+
+/* Keep the native file picker in the keyboard tab order. */
+label:has(input[type="file"]) { position: relative; }
+label input[type="file"] { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+label:has(input[type="file"]:focus-visible) { outline: 2px solid currentColor; outline-offset: 3px; }

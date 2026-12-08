@@ -88,7 +88,7 @@ function renderHead() {
         h("h1", {}, `${P.startup} `, h("span", {}, `at ${P.partner}`)),
         h("p", { class: "when" }, `Decision day ${dayLong(P.ends)}`))),
     h("nav", { class: "wstrip", "aria-label": "Weeks", style: `--cols:${total}` }, Array.from({ length: total }, (_, i) => {
-      const n = i + 1, start = addDays(P.start, 7 * i), end = addDays(start, 6);
+      const n = i + 1, { start, end } = (P.planned || P.weeks)[i];
       const cls = "wk" + (n === N ? " now" : "") + (n > N ? " future" : "");
       return h("span", { class: cls, "aria-current": n === N ? "step" : null },
         h("b", {}, `Week ${n}`), h("span", { class: "wd" }, range(start, end)),
@@ -107,7 +107,7 @@ function tag(text, cls = "") { return h("span", { class: `tag ${cls}` }, text); 
 function fileBtns(k, hasFile) {
   return h("span", { class: "acts" },
     h("label", { class: "ghost sm" }, hasFile ? "Replace file" : "Upload CSV",
-      h("input", { type: "file", accept: ".csv,text/csv", hidden: true, onchange: e => readFile(e, t => { got[k] = checkCsv(k, t, e.target.files[0].name); render(); }) })),
+      h("input", { type: "file", accept: ".csv,text/csv", onchange: e => readFile(e, t => { got[k] = checkCsv(k, t, e.target.files[0].name); render(); }) })),
     hasFile || !P.practice ? null : h("button", { class: "ghost sm", type: "button", onclick: () => { got[k] = checkCsv(k, k === "usage" ? sampleUsage() : sampleResults(), P.columns[k].file); render(); } }, "Use the sample file"));
 }
 function readFile(e, cb) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => cb(String(r.result)); r.readAsText(f); }
@@ -160,7 +160,7 @@ function talkBox() {
       h("textarea", { id: "pastebox", rows: 6, placeholder: `Paste notes or a transcript. Start lines with the speaker's name, like “${P.champion.name.split(" ")[0]}: …”` }),
       h("button", { class: "ghost sm", type: "button", onclick: () => { const t = $("#pastebox").value.trim(); if (t) { addTalk(t, "Pasted notes"); render(); } } }, "Add it")),
     h("p", { class: "acts" },
-      h("label", { class: "ghost sm" }, "Upload files", h("input", { type: "file", accept: ".txt,.md,.eml", multiple: true, hidden: true,
+      h("label", { class: "ghost sm" }, "Upload files", h("input", { type: "file", accept: ".txt,.md,.eml", multiple: true,
         onchange: e => { let left = e.target.files.length; [...e.target.files].forEach(f => { const r = new FileReader(); r.onload = () => { addTalk(String(r.result), f.name); if (!--left) render(); }; r.readAsText(f); }); } })),
       got.talk.length || !P.practice ? null : h("button", { class: "ghost sm", type: "button", onclick: () => { addTalk(sampleCall(), null); render(); } }, "Use a sample call")),
     mentions ? null : h("p", { class: "hint" }, `Optional, but nothing from ${first} yet: the Buyer check stays at “no evidence” until ${first}'s own words appear in a call or email.`)],

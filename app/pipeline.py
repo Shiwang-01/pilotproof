@@ -27,9 +27,12 @@ def _display(c, r):
         v = f"{r['value']:g}%".replace("-", "−") if r.get("value") is not None else ""
         return {"met": "Met", "on track": "On track", "not met": "Not met"}.get(s, s) + (f", {v}" if v else "")
     if c["kind"] == "approval":
-        return {"no evidence": "No evidence yet", "agreed": "Agreed in writing"}.get(s, "Contact found; agreement unverified")
+        if s == "agreed":
+            written = any(a["source"].startswith("email_") for a in r.get("agreed", []))
+            return "Agreed in writing" if written else "Agreed in a call"
+        return "No evidence yet" if s == "no evidence" else "Contact found; agreement unverified"
     if c["kind"] == "rate":
-        return "No data this week" if r.get("value") is None else ("Met" if s == "met" else "Not met") + f", {r['value']:g}%"
+        return "No data this week" if r.get("value") is None else ("Met" if s == "met" else "Not met") + f", {r['value']:.15g}%"
     if c["kind"] == "unmeasured":
         return "No export measures this"
     return s
@@ -59,7 +62,7 @@ def _why(pilot, results, proofs):
                 if c["kind"] == "median_below" and r.get("value") is not None:
                     parts.append(f"{short} is {r['value']:g} {c.get('unit', '')}".rstrip() + (" (target met)" if r["status"] == "met" else " (target missed)"))
                 if c["kind"] == "rate" and r.get("value") is not None:
-                    parts.append(f"{short} is {r['value']:g}% against a target of {'at most' if r['direction'] == 'below' else 'at least'} {c['threshold']:g}%"
+                    parts.append(f"{short} is {r['value']:.15g}% against a target of {r['comparison']} {c['threshold']:g}%"
                                  + (" (target met)" if r["status"] == "met" else " (target missed)"))
                 if c["kind"] == "unmeasured":
                     parts.append(f"{short} is not measured by any export")

@@ -43,7 +43,7 @@ function renderHead() {
   const p = S.pilot, [tone, word, mean] = S.verdict;
   const strip = h("nav", { class: "wstrip dw", "aria-label": "Weeks", style: `--cols:${S.total + 1}` },
     Array.from({ length: S.total }, (_, i) => {
-      const n = i + 1, s = plus(p.start, 7 * i), signed = S.signed.includes(n), reached = n <= S.reached;
+      const n = i + 1, s = S.planned[i]?.start || plus(p.start, 7 * i), signed = S.signed.includes(n), reached = n <= S.reached;
       const kids = [h("b", {}, "W", h("span", { class: "lg" }, "eek "), n), h("span", { class: "wd" }, range(s, plus(s, 6))),
         h("span", { class: "ws" }, signed ? "Signed" : reached ? "Not signed" : `Starts ${short(s)}`)];
       return reached ? h("a", { class: "wk" + (signed ? " ok" : ""), href: `/review.html?pilot=${encodeURIComponent(PID)}&week=${n}` }, kids)

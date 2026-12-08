@@ -151,3 +151,8 @@ fieldset legend{grid-column:1/-1;margin-bottom:-2px}
 .cr .conf input{margin-top:3px;accent-color:var(--ink)}
 .cr{container-type:inline-size}
 @container (max-width:440px){.cr .parts{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.cr .parts .k{grid-column:1/-1;margin-top:6px;font-size:12.5px}}
+
+/* Keep the native file picker in the keyboard tab order. */
+label:has(input[type="file"]) { position: relative; }
+label input[type="file"] { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+label:has(input[type="file"]:focus-visible) { outline: 2px solid currentColor; outline-offset: 3px; }

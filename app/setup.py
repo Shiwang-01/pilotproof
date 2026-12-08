@@ -144,7 +144,30 @@ def _stems(text, drop=()):
     return {w[:5] for w in re.findall(r"[a-z]+", text.lower()) if len(w) >= 4 and w not in STOP and w not in drop}
 
 
-def parts(proof, text, quote, info):
+def _affirmative(text):
+    return not re.search(r"\b(no|not|never|without|unless|if|instead|except|unlikely|might|could)\b|n['’]t\b|\?", text, re.I)
+
+
+def _action_words(text):
+    # Normalize common inflections without treating a shared noun as the whole action.
+    words = re.findall(r"[a-z]+", text.lower().replace("sign-off", "sign off"))
+    ignore = {"a", "an", "the", "on", "of", "to", "from", "at", "least", "it", "obtain", "keep"}
+    def stem(word):
+        if word.endswith("ing"):
+            return word[:-3]
+        return word[:-1] if len(word) > 3 and word.endswith("s") else word
+    return [stem(word) for word in words if word not in ignore]
+
+
+def _covers_action(action, quote):
+    wanted = _action_words(action)
+    observed = _action_words(quote)
+    if wanted == ["rollout", "sign", "off"]:
+        wanted = ["sign", "off", "rollout"] if "sign off rollout" in " ".join(observed) else wanted
+    return bool(wanted) and any(observed[i:i+len(wanted)] == wanted for i in range(len(observed)))
+
+
+def parts(proof, text, quote, info, context=None):
     """Splits a criterion into what the customer must have agreed: the target, what counts, and how often (or by when).
     Each part says whether the quoted line covers it. A part the quote doesn't cover needs the founder to confirm
     the champion agreed to it. Cautious by design: when unsure, a part counts as not covered."""
@@ -157,9 +180,11 @@ def parts(proof, text, quote, info):
     if proof == "Buyer":
         who = info.get("buyer") or "The budget owner"
         what = re.sub(r"\s+", " ", re.sub(r"(?i)\bby week\s*\{n\}|\bfrom the budget owner\b|" + re.escape(who), "", full)).strip(" ,.")
-        named = bool(who) and who.split(" ")[0].lower() in quote.lower()
+        named = bool(re.search(r"\b" + re.escape(who) + r"\b", quote, re.I))
+        deadline = re.search(r"\bby week\s+(\w+)\b", quote, re.I)
+        said = bool(deadline and float(num) in numbers_in(deadline[1]))
         return [{"k": "Who agrees", "v": who, "ok": named},
-                {"k": "What counts", "v": what[:1].upper() + what[1:], "ok": bool(_stems(what, _stems(who)) & _stems(quote))},
+                {"k": "What counts", "v": what[:1].upper() + what[1:], "ok": _covers_action(what, quote) and _affirmative(context or quote)},
                 {"k": "By when", "v": f"Week {num}", "ok": said}]
     people = (info.get("people") or "").lower()
     if re.search(r"(?i)\bby week\s*$", before):                  # "... by week {n}": the number is a deadline
@@ -177,10 +202,17 @@ def parts(proof, text, quote, info):
         rest = re.sub(rf"(?i)^\s*{qual}\b|\b{qual}\s*$", "", rest).strip()
     rest = re.sub(rf"(?i)\b{qual}\s+(?=of\b)", "", rest)
     what = re.sub(r"\s+", " ", rest).strip(" ,.") or "Not stated"
-    p_ok = bool(period) and bool(re.search(r"\b" + (period[2] or period[3] or period[0]).lower()[:4], quote.lower()))
-    drop = _stems(people) | _stems(target)                        # who and how many belong to the target, not to what counts
+    cadence = {"weekly": "week", "daily": "day", "monthly": "month"}
+    def period_unit(match):
+        return match[2] or cadence.get(match[0].lower(), match[0].lower())
+    p_ok = bool(period) and any(period_unit(p) == period_unit(period) for p in PERIOD.finditer(quote))
+
+    comparator = re.search(r"\b(under|below|above|over|at most|at least|less than|more than)\s*$", before, re.I)
+    if comparator and proof == "Worked":
+        target = f"{comparator[1].capitalize()} {target}"
+        said = said and comparator[1].lower() in quote.lower()
     return [{"k": "Target", "v": target, "ok": said},
-            {"k": "What counts", "v": what[:1].upper() + what[1:], "ok": bool(_stems(what, drop) & _stems(quote, drop))},
+            {"k": "What counts", "v": what[:1].upper() + what[1:], "ok": _covers_action(what, quote) and _affirmative(context or quote)},
             {"k": "How often", "v": period[0][:1].upper() + period[0][1:] if period else "Not stated: checked each week", "ok": p_ok}]
 
 
@@ -208,7 +240,7 @@ def draft_criteria(notes, info, trace):
                       "flag": c["flag"]["why"] if c.get("flag") else None,
                       "flagged": {"line": c["flag"]["line"], "quote": c["flag"]["quote"]} if c.get("flag") else None,
                       "note": c["proof"] == "Buyer", "quote_numbers": sorted(numbers_in(c["quote"]))})
-        crits[-1]["parts"] = parts(c["proof"], crits[-1]["text"], c["quote"], info)
+        crits[-1]["parts"] = parts(c["proof"], crits[-1]["text"], c["quote"], info, numbered(notes)[c["line"]])
     return {"criteria": crits, "offline": offline}
 
 
@@ -241,7 +273,9 @@ def create(body):
     crits = [c for c in body.get("criteria") or [] if c.get("proof") in PROOFS]
     if not crits:
         raise ValueError("Keep at least one criterion")
-    if not body.get("champion_agreed"):
+    if type(body.get("practice", False)) is not bool:
+        raise ValueError("Practice must be true or false")
+    if body.get("champion_agreed") is not True:
         raise ValueError("The champion must have agreed")
     notes = str(body.get("notes") or "")
     if not notes.strip():
@@ -256,7 +290,7 @@ def create(body):
         if not (isinstance(text, list) and len(text) == 3 and isinstance(text[0], str) and isinstance(text[2], str)
                 and isinstance(text[1], dict) and isinstance(text[1].get("v"), (int, float))):
             raise ValueError("Each criterion needs its wording and one number")
-        open_parts = [x["k"].lower() for x in parts(c["proof"], text, quote, p) if not x["ok"]]
+        open_parts = [x["k"].lower() for x in parts(c["proof"], text, quote, p, line) if not x["ok"]]
         if open_parts and c.get("meaning_ok") is not True:
             said = " and ".join([", ".join(open_parts[:-1]), open_parts[-1]] if len(open_parts) > 1 else open_parts)
             wording = _clean("".join(t if isinstance(t, str) else str(t["v"]) for t in text), 80)
