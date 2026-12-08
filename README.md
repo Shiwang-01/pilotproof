@@ -10,8 +10,9 @@
 
 ## Watch the demo
 
-<!-- VIDEO: replace this section with the demo video link and thumbnail -->
-*A short video walkthrough is coming soon.*
+[![Watch the PilotProof demo on YouTube](docs/images/video-thumb.jpg)](https://youtu.be/q76LHJkUnJI)
+
+A 2.5-minute walkthrough of the whole product: starting a pilot, adding a week, the weekly review and decision day. [Watch it on YouTube](https://youtu.be/q76LHJkUnJI).
 
 ---
 
@@ -141,7 +142,7 @@ app/     The server: setup (criteria), intake (weekly files), ingest and metrics
          llm (model router and cache), store (SQLite)
 web/     The pages: home, pilots, start a pilot, add a week, weekly review, decision day
 data/    Four sample pilots, one practice pilot, and the saved model answers
-tests/   112 tests, including every issue raised in outside code reviews
+tests/   113 tests, including every issue raised in outside code reviews
 ```
 
 ## Honest limits
