@@ -49,7 +49,7 @@ def test_create_writes_pilot(tmp_path, monkeypatch):
     monkeypatch.setattr(setup, "DATA", tmp_path)
     body = {"pilot": {"startup": "Gapscan", "product": "Alerts", "partner": "Pembury Foods", "n": 12, "people": "managers",
                       "champ": "Nadia Brooks", "buyer": "Owen Hale", "start": "2026-12-14", "weeks": "6", "founder": "Test Founder"},
-            "criteria": [{"proof": "Used", "text": ["At least ", {"k": "a", "v": 9}, " of 12"], "line": 3, "quote": "Nine of twelve"}],
+            "criteria": [{"proof": "Used", "text": ["At least ", {"k": "a", "v": 9}, " of 12"], "line": 3, "quote": "Nine of twelve", "meaning_ok": True}],
             "notes": NOTES, "champion_agreed": True, "signature": "Test Founder",
             "files": [{"name": "usage.csv", "text": "date,manager\n2026-12-14,m-1"}, {"name": "../evil.txt", "text": "x"}]}
     out = setup.create(body)

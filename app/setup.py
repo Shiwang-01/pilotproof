@@ -135,6 +135,55 @@ def _tidy(s):
     return re.sub(r"[‐‑‒–−]", "-", re.sub(r"[  ]", " ", str(s)))
 
 
+PERIOD = re.compile(r"\b(every|each|per|a) (week|day|shift|month)\b|\b(weekly|daily|monthly)\b|\bwithin the pilot\b|\bby the end of the pilot\b", re.I)
+STOP = set("that this with from their there they them have will would should could about into than then when what which while "
+           "least most more less every each week weeks month day pilot share rate".split())
+
+
+def _stems(text, drop=()):
+    return {w[:5] for w in re.findall(r"[a-z]+", text.lower()) if len(w) >= 4 and w not in STOP and w not in drop}
+
+
+def parts(proof, text, quote, info):
+    """Splits a criterion into what the customer must have agreed: the target, what counts, and how often (or by when).
+    Each part says whether the quoted line covers it. A part the quote doesn't cover needs the founder to confirm
+    the champion agreed to it. Cautious by design: when unsure, a part counts as not covered."""
+    before, num, after = text[0], text[1]["v"], text[2]
+    full = f"{before}{{n}}{after}"
+    said = float(num) in numbers_in(quote)
+    if proof == "Used":
+        frac = re.search(r"\b(\w+)\s+(?:out of|of)\s+(?:the\s+)?\w+", quote, re.I)
+        said = float(num) in numbers_in(frac[1]) if frac else said
+    if proof == "Buyer":
+        who = info.get("buyer") or "The budget owner"
+        what = re.sub(r"\s+", " ", re.sub(r"(?i)\bby week\s*\{n\}|\bfrom the budget owner\b|" + re.escape(who), "", full)).strip(" ,.")
+        named = bool(who) and who.split(" ")[0].lower() in quote.lower()
+        return [{"k": "Who agrees", "v": who, "ok": named},
+                {"k": "What counts", "v": what[:1].upper() + what[1:], "ok": bool(_stems(what, _stems(who)) & _stems(quote))},
+                {"k": "By when", "v": f"Week {num}", "ok": said}]
+    people = (info.get("people") or "").lower()
+    if re.search(r"(?i)\bby week\s*$", before):                  # "... by week {n}": the number is a deadline
+        target, rest = f"By week {num}", re.sub(r"(?i)\bby week\s*\{n\}", " ", full)
+    else:
+        # The target is the number with its unit: "%", "of the 12 store managers", or a plural noun ("9 stores").
+        unit = r"%|\s+of\s+(?:the\s+)?\d+" + (r"(?:\s+" + re.escape(people) + r")?" if people else "") + r"|\s+[a-z-]+s\b(?!\s+(?:of|to)\b)"
+        tail = re.match(f"({unit})", after, re.I) if proof == "Used" else re.match(r"(%)", after)
+        target = f"{num}{tail[1] if tail else ''}".replace(" the ", " ")
+        rest = full.replace("{n}" + (tail[1] if tail else ""), " ")
+    period = PERIOD.search(rest)
+    rest = PERIOD.sub(" ", rest).strip()
+    qual = r"(?:to|by|under|below|above|over|at least|at most)"
+    for _ in range(3):                                            # "to at least", "at least" on either end
+        rest = re.sub(rf"(?i)^\s*{qual}\b|\b{qual}\s*$", "", rest).strip()
+    rest = re.sub(rf"(?i)\b{qual}\s+(?=of\b)", "", rest)
+    what = re.sub(r"\s+", " ", rest).strip(" ,.") or "Not stated"
+    p_ok = bool(period) and bool(re.search(r"\b" + (period[2] or period[3] or period[0]).lower()[:4], quote.lower()))
+    drop = _stems(people) | _stems(target)                        # who and how many belong to the target, not to what counts
+    return [{"k": "Target", "v": target, "ok": said},
+            {"k": "What counts", "v": what[:1].upper() + what[1:], "ok": bool(_stems(what, drop) & _stems(quote, drop))},
+            {"k": "How often", "v": period[0][:1].upper() + period[0][1:] if period else "Not stated: checked each week", "ok": p_ok}]
+
+
 def draft_criteria(notes, info, trace):
     llm = LLM(trace)
     ans = llm.json("criteria", prompt(notes, info), validator(notes))
@@ -158,7 +207,8 @@ def draft_criteria(notes, info, trace):
                       "line": c["line"], "quote": c["quote"], "meta": meta.strip(), "said": said, "src": SOURCES[c["proof"]],
                       "flag": c["flag"]["why"] if c.get("flag") else None,
                       "flagged": {"line": c["flag"]["line"], "quote": c["flag"]["quote"]} if c.get("flag") else None,
-                      "note": c["proof"] == "Buyer"})
+                      "note": c["proof"] == "Buyer", "quote_numbers": sorted(numbers_in(c["quote"]))})
+        crits[-1]["parts"] = parts(c["proof"], crits[-1]["text"], c["quote"], info)
     return {"criteria": crits, "offline": offline}
 
 
@@ -202,6 +252,15 @@ def create(body):
         quote = c.get("quote")
         if not isinstance(quote, str) or not quote.strip() or line.lstrip().startswith("#") or quote not in line:
             raise ValueError("Each criterion needs an exact quote from a spoken line")
+        text = c.get("text")
+        if not (isinstance(text, list) and len(text) == 3 and isinstance(text[0], str) and isinstance(text[2], str)
+                and isinstance(text[1], dict) and isinstance(text[1].get("v"), (int, float))):
+            raise ValueError("Each criterion needs its wording and one number")
+        open_parts = [x["k"].lower() for x in parts(c["proof"], text, quote, p) if not x["ok"]]
+        if open_parts and c.get("meaning_ok") is not True:
+            said = " and ".join([", ".join(open_parts[:-1]), open_parts[-1]] if len(open_parts) > 1 else open_parts)
+            wording = _clean("".join(t if isinstance(t, str) else str(t["v"]) for t in text), 80)
+            raise ValueError(f"Confirm {_clean(p['champ']).split(' ')[0]} agreed to the {said} of “{wording}”. The quote doesn't cover it.")
     base = slug(f"{p['startup']}-{p['partner']}")
     pid, k = base, 2
     while (DATA / pid).exists():

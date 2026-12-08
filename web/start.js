@@ -85,6 +85,8 @@ function check(n) {
     const open = crits.filter(c => c.flag && !c.resolved).length;
     if (open) return err(2, `Answer the agent's question on ${open === 1 ? "the flagged criterion" : `${open} flagged criteria`} first.`);
     if (!crits.some(c => !c.gone)) return err(2, "Keep at least one criterion.");
+    const unconfirmed = crits.filter(c => !c.gone && openParts(c).length && !c.meaning_ok).length;
+    if (unconfirmed) return err(2, `Tick the box on ${unconfirmed === 1 ? "the criterion" : `${unconfirmed} criteria`} where the quote doesn't cover everything, once ${first(d.champ || "the champion")} has agreed.`);
     return err(2, "");
   }
   if (n === 3) {
@@ -108,10 +110,33 @@ function flash(n) {
   const li = $(`#lines li[data-l="${n}"]`); if (!li) return;
   li.scrollIntoView({ block: "nearest", behavior: "smooth" }); li.classList.add("flash"); setTimeout(() => li.classList.remove("flash"), 1200);
 }
+/* What the quote backs: the target, what counts and how often, each in the quote or not.
+   The server works this out and re-checks it at lock; anything not in the quote needs the founder's confirmation. */
+function openParts(c) {
+  const edited = c.text.find(t => typeof t !== "string").v !== c.num0;
+  return (c.parts || []).filter((p, i) => !p.ok || (edited && i !== 1 && /^(Target|By when)$/.test(p.k)));
+}
+function partsHTML(c) {
+  if (!c.parts) return "";
+  const open = openParts(c), champ = first(d.champ || "The champion");
+  const rows = c.parts.map(p => {
+    const ok = !open.includes(p);
+    return `<span class="k">${p.k}</span><span>${esc(p.k === "Target" || p.k === "By when" ? targetText(c, p) : p.v)}</span>`
+      + `<span class="${ok ? "in" : "out"}">${ok ? "In the quote" : "Not in the quote"}</span>`;
+  }).join("");
+  const box = open.length ? `<label class="conf"><input type="checkbox" data-ok="${c.id}" ${c.meaning_ok ? "checked" : ""}> ${esc(champ)} agreed to the ${esc(joinAnd(open.map(p => p.k.toLowerCase())))}, not just the quoted words.</label>` : "";
+  return `<div class="parts">${rows}</div>${box}`;
+}
+function targetText(c, p) {
+  const v = c.text.find(t => typeof t !== "string").v;
+  return c.num0 === v ? p.v : p.v.replace(String(c.num0), String(v));
+}
+function joinAnd(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+function first(s) { return String(s).split(" ")[0]; }
 function critHTML(c) {
   const txt = c.text.map(t => typeof t === "string" ? esc(t) : `<input class="num" type="number" min="0" value="${t.v}" data-c="${c.id}" aria-label="Number">`).join("");
   const src = `<button class="src" type="button" data-line="${c.line}"><q>${esc(c.quote)}</q> <em>Kickoff call, line ${c.line}</em></button>`
-    + (c.said ? "" : `<p class="sugg">Nobody said this number on the call. It is the agent's suggestion: set the one you both agree.</p>`);
+    + (c.gone ? "" : partsHTML(c));
   if (c.flag && !c.resolved) return `
     <div class="cr flag" data-id="${c.id}">
       <p class="why"><b>Flag</b><span>“${esc(c.flagged.quote)}” (line ${c.flagged.line}). ${esc(c.flag)} The agent suggests:</span></p>
@@ -143,7 +168,20 @@ $("#crit").addEventListener("click", e => {
   if (act === "restore") c.gone = false;
   renderCrit(); err(2, "");
 });
-$("#crit").addEventListener("input", e => { if (!e.target.matches(".num")) return; const c = crits.find(x => x.id === e.target.dataset.c); c.text.find(t => typeof t !== "string").v = +e.target.value; });
+$("#crit").addEventListener("input", e => {
+  if (!e.target.matches(".num")) return;
+  const c = crits.find(x => x.id === e.target.dataset.c), had = openParts(c).length;
+  c.text.find(t => typeof t !== "string").v = +e.target.value;
+  const box = e.target.closest(".cr");
+  if (openParts(c).length !== had) c.meaning_ok = false;   // a new number the quote doesn't back needs agreeing again
+  const old = box.querySelector(".parts"), oldBox = box.querySelector(".conf");
+  if (oldBox) oldBox.remove();
+  if (old) old.outerHTML = partsHTML(c);
+});
+$("#crit").addEventListener("change", e => {
+  if (!e.target.matches("[data-ok]")) return;
+  crits.find(x => x.id === e.target.dataset.ok).meaning_ok = e.target.checked; err(2, "");
+});
 $("#draft").addEventListener("click", async () => {
   const notes = $("#notes").value.trim();
   if (!notes) return err(2, "Paste the call notes first.");
@@ -154,7 +192,7 @@ $("#draft").addEventListener("click", async () => {
     const r = await fetch("/api/setup/criteria", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ notes, pilot: d }) });
     const out = await r.json();
     if (!r.ok) throw new Error(out.detail || "The draft failed.");
-    crits = out.criteria;
+    crits = out.criteria.map(c => ({ ...c, num0: c.text.find(t => typeof t !== "string").v }));
     const m = out.trace.filter(e => e.provider && e.provider !== "code" && e.provider !== "offline" && !e.warn).pop();
     const replay = m && String(m.provider).startsWith("replay");
     byline = `<p class="byline">${out.offline
