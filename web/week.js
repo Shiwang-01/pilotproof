@@ -16,7 +16,7 @@ const dayLong = iso => d(iso).toLocaleDateString("en-GB", { weekday: "long", day
 const dow = iso => d(iso).toLocaleDateString("en-GB", { weekday: "short" });
 const addDays = (iso, n) => { const x = d(iso); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
 const range = (a, b) => d(a).getMonth() === d(b).getMonth() ? `${d(a).getDate()}–${short(b)}` : `${short(a)} – ${short(b)}`;
-const AREA = { used: "Used", worked: "Worked", buyer: "Buyer" };
+const AREA = { used: "Used", worked: "Worked", buyer: "Buyer", approved: "Buyer" };
 
 let P, N, WK;                       // pilot setup, week number, that week's dates
 const got = { usage: null, results: null, talk: [] }, remap = {};

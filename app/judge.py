@@ -239,5 +239,6 @@ def recommend(proofs, champion, used=None):
                 "text": f"Don't roll out: {weak}. The usage data is complete, so this is a real miss, not a gap. "
                         "Extending only makes sense if you know why people stopped."}
     if weak:
-        return {"value": "Extend the pilot by two weeks", "text": f"Hold rollout: {weak}, so I won't recommend going ahead."}
+        return {"value": "Extend the pilot by two weeks",
+                "text": f"Extend before deciding: {weak}, so I won't recommend a rollout yet. Two more weeks give time to close the gap."}
     return {"value": "Move to a paid rollout", "text": "All three checks are on track, each backed by a source. Rollout is your call."}
