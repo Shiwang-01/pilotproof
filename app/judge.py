@@ -205,10 +205,18 @@ def offline_notes(flag, facts):
     return {"analysis": "", "weakest": ""}
 
 
+def tidy(text):
+    """Models often keep a quote's full stop before their own comma: 'week.,"' reads as 'week,"'."""
+    text = re.sub(r"\.([\"'”])\s*,", r",\1", text)
+    return re.sub(r'\.,', ',', text)
+
+
 def write_notes(flags, pilot, results, week, llm):
     for f in flags:
         facts = facts_for(f, pilot, results, week)
         ans = llm.json("notes", notes_prompt(facts), notes_validator(facts))
+        if ans:
+            ans = {k: tidy(v) for k, v in ans.items()}
         f.update(ans or offline_notes(f, facts))
         f["facts"] = facts
     return flags
