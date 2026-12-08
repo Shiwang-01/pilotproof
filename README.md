@@ -115,6 +115,91 @@ An agent that judges a pilot has to be careful about what it claims. PilotProof 
 - **Replay cache.** Real model answers are saved, so the demo works with no API keys, costs nothing and never hits a rate limit.
 - **Simple stack.** Python (FastAPI) and SQLite on the server; plain HTML, CSS and JavaScript in the browser. No build step.
 
+## Architecture
+
+![PilotProof architecture: founder inputs flow into a five-step agent (intake checks, metrics in code, free models that only draft words, code verification, rule-based judging), then to three human checkpoints where the founder locks criteria, signs each week and makes the final call](docs/images/architecture.jpg)
+
+## AI Disclosure Statement
+
+**At runtime (inside the agent), free tiers only:**
+
+| Model | Provider | Role in the agent | Plan |
+|---|---|---|---|
+| Gemini 2.5 Flash | Google AI Studio | First choice. Drafts success criteria from the kickoff call, pulls quotes from calls and emails, writes the wording of each finding | Free tier (daily limits) |
+| gpt-oss-120b (open-weight) | Groq | Fallback when Gemini is rate-limited or fails | Free tier (rate limits) |
+| Gemini Flash Lite | Google AI Studio | Second fallback | Free tier |
+| Qwen (open-weight, small) | Groq | Third fallback | Free tier |
+| Plain rules, no model | none | Final fallback when every model is unavailable, so the app always works | Free, offline |
+
+- **What the models never do:** compute numbers, decide verdicts or make the recommendation. That's all fixed code. Every quote a model returns must match its source exactly, and every number it writes must exist in the computed results, or the answer is rejected.
+- **Calls and tokens per run** (measured from 75 logged real calls):
+  - Setting up a pilot: 1 call, about 1,700–2,300 tokens.
+  - A weekly review: about 3–6 calls (one per call or email to read, plus one per finding to word), about 3,000–6,000 tokens in total. Median per call: 1,107 tokens to read a source, 785 to word a finding.
+  - A full six-week pilot: roughly 25–35 calls and 25,000–35,000 tokens.
+- **Replay cache:** real model answers are saved, so the public demo runs on cached answers with no API key, at zero cost.
+- **Hosting:** Render free plan. Storage: SQLite.
+
+**AI used to help build the project (declared, not used at runtime):**
+- **Claude (Anthropic), through Claude Code**, on a paid Claude subscription. Helped write and refactor code and tests, write the README and project text, and automate recording and editing the demo video.
+- **ChatGPT (OpenAI)**. Used as an outside code reviewer. Its suggested changes were reviewed by me before any were applied.
+- **Demo video tooling:** Playwright (open source) recorded the browser automatically. Remotion (free for individuals) edited it. The background music was generated in code, so there's nothing to license.
+- **Open-source libraries:** FastAPI, Uvicorn, httpx, python-dotenv, pytest.
+
+## Time-Saved Report
+
+**The task:** the weekly pilot review a founder does every Friday for each customer pilot. Reread the week's call notes and emails, check the usage export against the agreed success criteria, decide what's on track, and write the status update to the customer.
+
+**How it was estimated:** step by step, for a typical pilot week: two call notes (about 30 minutes each), three or four emails, and a usage export of a few hundred rows checked against four agreed criteria. The "after" column is how long the founder spends in PilotProof for the same week, including reviewing every finding. These are reasonable estimates, not yet a timed study with outside founders.
+
+| Step | Before (by hand) | After (with PilotProof) |
+|---|---|---|
+| Reread calls and emails, find what was said about each criterion | 15 min | 0 min: the agent links each quote |
+| Work out the numbers from the export (spreadsheet, filters, per-site counts) | 20 min | 0 min: computed in code |
+| Compare what was said with what the data shows, spot gaps | 10 min | 2 min: shown side by side, gaps flagged |
+| Upload the week's files | n/a | 2 min |
+| Decide each point and what happens next | 5 min | 6 min: the founder reviews every finding |
+| Write the customer update | 10 min | 3 min: drafted from the numbers; the founder adds their words |
+| **Total per pilot, per week** | **about 60 min** | **about 13 min** |
+
+**Saving:** about 45 minutes per pilot per week. A founder running 3 pilots for 6 weeks gets back about **13 hours**, plus a decision day built from six signed weeks instead of memory.
+
+**Where the agent adds work:** the founder reviews each finding and signs the week. That's deliberate. It's the human checkpoint, and it's included in the "after" time.
+
+**Beyond time:** in the sample pilots, PilotProof caught issues that are easy to miss by hand: missing days of data counted as zero, usage that slid after week 4, and a buyer "approval" that was really "not until Q3".
+
+## Human Judgment
+
+**What the agent does:**
+- Drafts success criteria from the kickoff call, each tied to an exact quote.
+- Reads each week's calls, emails and usage export, and computes the numbers in code.
+- Puts what people *said* next to what the data *shows*, flags gaps, and names the weakest point in its own argument.
+- Recommends roll out, extend or stop on decision day, with what would weaken that recommendation.
+
+**What the human decides:**
+- Which success criteria to lock, and confirms any part the customer never actually said.
+- Each finding: ask for the missing data, keep it as unclear, or override it with a written reason.
+- What happens next each week, and signs the week. The customer update stays locked until then.
+- The final outcome on decision day, with their own reason and signature. The agent's pick is a suggestion the founder can reject.
+- Whether to send anything. PilotProof never sends a message; "Mark as sent" only records that the founder sent it themself.
+
+**Why:** a pilot decision is a judgment about a customer relationship, and the founder carries the consequences. The agent's job is to make that judgment sharper: it shows counter-evidence, refuses to fill gaps with guesses, and argues against itself, so the founder decides with the full picture instead of trusting a confident summary.
+
+## Responsible AI
+
+- **Data used:** all sample pilots use made-up companies, people and data, clearly labelled Sample. No real personal data was used to build or test the agent.
+- **Privacy:** data a founder adds stays in their own instance (SQLite on the server they run). On the public demo, anything saved is wiped when the free server sleeps. Only the text needed for a step is sent to the model provider, and no API keys are in the repository or video.
+- **Known limitations:**
+  - Checking whether a quote covers a criterion is done by matching words, so it may ask the founder to confirm something the customer said in different words. It errs on that side, never the other.
+  - It only knows what's in the files it's given. A conversation that was never written down doesn't exist for it.
+  - The time saving is measured on sample pilots, not yet on live ones.
+- **Bias:** the agent can over-trust whoever talks most in the notes, usually the champion. To counter this, every finding weighs the quote against the data, and buyer agreement counts only in the buyer's own words. Word matching may also work less well with non-native English or other languages.
+- **Failure cases and how they're handled:**
+  - A model fails, is rate-limited or returns bad JSON → the next model in the chain answers, and plain rules are the last resort.
+  - A model misquotes or invents a number → the answer is rejected by code checks.
+  - Missing data → shown as a range and marked *Unclear*, never counted as zero.
+  - A wrong or mislabelled file → caught at upload by column and date checks.
+  - Late evidence after a week is signed → it opens a linked follow-up; signed weeks are fingerprinted and can't be quietly changed.
+
 ## Run it on your computer
 
 You need Python 3.11 or newer.
@@ -144,12 +229,6 @@ web/     The pages: home, pilots, start a pilot, add a week, weekly review, deci
 data/    Four sample pilots, one practice pilot, and the saved model answers
 tests/   113 tests, including every issue raised in outside code reviews
 ```
-
-## Honest limits
-
-- The sample pilots use made-up data. They're clearly labelled Sample.
-- Checking whether a quote covers a criterion is done by matching words. It may ask you to confirm something the customer did say in different words. It's built to err on that side, never the other.
-- The time it saves hasn't been measured yet against a founder doing the same review by hand.
 
 ---
 
