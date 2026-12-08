@@ -204,6 +204,7 @@ def summary(pid):
                         "start": planned[0]["start"], "end": pilot["weeks"][-1]["end"] if pilot["weeks"] else planned[0]["end"]},
             "total": total, "reached": len(pilot["weeks"]), "signed": signed, "criteria": crit, "verdict": verdict, "weekly": weekly,
             "recommendation": _recommend(pilot, crit) if crit else None, "choices": CHOICES, "blocker": blocker,
+            "extend_from": extension_start(planned[-1]["end"], date.today()).isoformat(),
             "closed": sig and {"record": sig["record"], "draft": sig["draft"], "signed_at": sig["signed_at"], "fingerprint": sig["fingerprint"],
                                "sent": bool(store.sends(pid, -total))},
             "extended": ext and {"weeks": ext["record"]["extend"], "reason": ext["record"]["reason"], "by": ext["record"]["name"], "signed_at": ext["signed_at"]}}
@@ -241,6 +242,16 @@ def note(s, rec):
     return "\n".join(lines)
 
 
+def extension_start(last_end, today):
+    """The first extra week starts the day after the last planned week, on the same weekday as every other week.
+    If the pilot was extended late, weeks that are already over are skipped, in whole weeks: the first extra
+    week is the one running today. So an extension never creates weeks, or a decision day, that are already over."""
+    st = date.fromisoformat(last_end) + timedelta(days=1)
+    if st + timedelta(days=6) < today:
+        st += timedelta(days=7 * ((today - st).days // 7))
+    return st
+
+
 def close(pid, rec):
     s = summary(pid)
     if s["closed"]:
@@ -261,13 +272,13 @@ def close(pid, rec):
     today = date.today().isoformat()
     if record["extend"]:
         planned = cfg.setdefault("planned", [])
-        last = date.fromisoformat(planned[-1]["end"] if planned else cfg["weeks"][-1]["end"])
+        first = extension_start(planned[-1]["end"] if planned else cfg["weeks"][-1]["end"], date.today())
         for i in range(record["extend"]):
-            st = last + timedelta(days=1 + 7 * i)
+            st = first + timedelta(days=7 * i)
             planned.append({"n": len(planned) + 1, "start": st.isoformat(), "end": (st + timedelta(days=6)).isoformat()})
         cfg["length"] = len(planned)
         cfg["ends"] = (date.fromisoformat(planned[-1]["end"]) + timedelta(days=5)).isoformat()
-        cfg.setdefault("extensions", []).append({"date": today, "weeks": record["extend"], "by": record["name"]})
+        cfg.setdefault("extensions", []).append({"date": today, "weeks": record["extend"], "by": record["name"], "from": first.isoformat()})
         cfg["status"] = "active"
     else:
         cfg.update(status="ended", outcome=OUTCOME[record["decision"]], closed=today)

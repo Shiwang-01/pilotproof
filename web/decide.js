@@ -156,6 +156,9 @@ function update() {
   $("#todocount").textContent = closed() ? "Done" : `${n} of 3 done`;
   $("#todobar").style.width = `${Math.round(n / 3 * 100)}%`;
   if (!open()) return;
+  if ($("#closenote")) $("#closenote").textContent = state.choice === "Extend the pilot"
+    ? `The ${state.extend} extra weeks run ${range(S.extend_from, plus(S.extend_from, 7 * state.extend - 1))}. Decision day moves to ${dayLong(plus(S.extend_from, 7 * state.extend + 4))}.`
+    : "Closing locks the pilot and all its weeks. It moves to Ended in your pilots. Extending adds the weeks instead.";
   const v = ++ver;
   $("#signbtn").disabled = true;
   clearTimeout(pt);
