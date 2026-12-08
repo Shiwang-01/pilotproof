@@ -68,6 +68,18 @@ def sign_errors(page, rec):
     return errs
 
 
+def week_open_errors(pid, n):
+    """A real pilot's week is signed only once it is over, so evidence can't be signed before it exists.
+    Samples and practice pilots (started from the sample notes) are exempt and say so on every screen."""
+    pilot = load_pilot(pid)
+    if pilot.get("sample") or pilot.get("practice"):
+        return []
+    end = next((w["end"] for w in pilot.get("planned") or pilot["weeks"] if w["n"] == n), None)
+    if end and date.today().isoformat() <= end:
+        return [f"Week {n} ends on {date.fromisoformat(end).strftime('%A %d %B').replace(' 0', ' ')}. Sign it after that."]
+    return []
+
+
 def fingerprint(pid, payload, sources):
     """SHA-256 over the signed record, the exact text sent, and the exact contents of every source the page was built from."""
     h = hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode())
@@ -181,7 +193,7 @@ def _shown(page, flag):
 def _row(pid):
     pilot = load_pilot(pid)
     founder = pilot.get("founder", "")
-    base = {"id": pid, "sample": bool(pilot.get("sample")), "startup": pilot["startup"], "partner": pilot["partner"],
+    base = {"id": pid, "sample": bool(pilot.get("sample")), "practice": bool(pilot.get("practice")), "startup": pilot["startup"], "partner": pilot["partner"],
             "ind": pilot.get("card", {}).get("label", "").replace(" · ", ", ") or pilot.get("product", ""),
             "owner": founder, "ends": pilot["ends"], "status": pilot.get("status", "active")}
     if pilot.get("status") == "starting":       # locked, week 1 not over: nothing to check yet
@@ -280,7 +292,7 @@ def preview(pid: str, n: int, rec: dict = Body(...)):
     """Live preview of the partner update while the founder decides. Built only from their own choices and words."""
     _week_or_404(pid, n)
     page = run(pid, n, include=_include(pid, n))
-    return {"draft": draft.build(page, rec), "missing": sign_errors(page, rec)}
+    return {"draft": draft.build(page, rec), "missing": sign_errors(page, rec) + week_open_errors(pid, n)}
 
 
 @app.post("/api/pilots/{pid}/weeks/{n}/sign")
@@ -289,7 +301,7 @@ def sign(pid: str, n: int, rec: dict = Body(...)):
     if store.signature(pid, n, "page"):
         raise HTTPException(409, "This page is already signed. New evidence opens a continuation instead.")
     page = run(pid, n, include=_include(pid, n))
-    errs = sign_errors(page, rec)
+    errs = sign_errors(page, rec) + week_open_errors(pid, n)
     if errs:
         raise HTTPException(422, {"missing": errs})
     if rec.get("digest") != page["digest"]:

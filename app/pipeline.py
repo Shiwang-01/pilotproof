@@ -126,7 +126,7 @@ def run(pid, week_n, include=("sources",), use_cache=True):
     used = next((results[c["id"]] for c in pilot["criteria"] if c["kind"] == "active_weekly"), None)
     page = {
         "pilot": {**{k: pilot[k] for k in ("id", "title", "summary", "ends", "founder", "champion", "budget_owner", "locked", "partner", "startup")},
-                  "industry": pilot.get("industry", ""), "card": pilot.get("card", {}), "vocab": vocab(pilot), "has_late": _has_late(pid), "sample": bool(pilot.get("sample"))},
+                  "industry": pilot.get("industry", ""), "card": pilot.get("card", {}), "vocab": vocab(pilot), "has_late": _has_late(pid), "sample": bool(pilot.get("sample")), "practice": bool(pilot.get("practice"))},
         "week": {**week, "of": len(pilot["weeks"])},
         "include": list(include),
         "criteria": [{"id": c["id"], "text": c["text"], "short": c.get("short", ""), "meta": c.get("meta", ""), "proof": c["proof"], "kind": c["kind"],

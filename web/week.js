@@ -108,7 +108,7 @@ function fileBtns(k, hasFile) {
   return h("span", { class: "acts" },
     h("label", { class: "ghost sm" }, hasFile ? "Replace file" : "Upload CSV",
       h("input", { type: "file", accept: ".csv,text/csv", hidden: true, onchange: e => readFile(e, t => { got[k] = checkCsv(k, t, e.target.files[0].name); render(); }) })),
-    hasFile ? null : h("button", { class: "ghost sm", type: "button", onclick: () => { got[k] = checkCsv(k, k === "usage" ? sampleUsage() : sampleResults(), P.columns[k].file); render(); } }, "Use the sample file"));
+    hasFile || !P.practice ? null : h("button", { class: "ghost sm", type: "button", onclick: () => { got[k] = checkCsv(k, k === "usage" ? sampleUsage() : sampleResults(), P.columns[k].file); render(); } }, "Use the sample file"));
 }
 function readFile(e, cb) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => cb(String(r.result)); r.readAsText(f); }
 
@@ -162,7 +162,7 @@ function talkBox() {
     h("p", { class: "acts" },
       h("label", { class: "ghost sm" }, "Upload files", h("input", { type: "file", accept: ".txt,.md,.eml", multiple: true, hidden: true,
         onchange: e => { let left = e.target.files.length; [...e.target.files].forEach(f => { const r = new FileReader(); r.onload = () => { addTalk(String(r.result), f.name); if (!--left) render(); }; r.readAsText(f); }); } })),
-      got.talk.length ? null : h("button", { class: "ghost sm", type: "button", onclick: () => { addTalk(sampleCall(), null); render(); } }, "Use a sample call")),
+      got.talk.length || !P.practice ? null : h("button", { class: "ghost sm", type: "button", onclick: () => { addTalk(sampleCall(), null); render(); } }, "Use a sample call")),
     mentions ? null : h("p", { class: "hint" }, `Optional, but nothing from ${first} yet: the Buyer check stays at “no evidence” until ${first}'s own words appear in a call or email.`)],
     got.talk.length ? tag(`${got.talk.length} added`, "ok") : tag("Optional"));
 }

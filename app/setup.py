@@ -229,6 +229,7 @@ def create(body):
            "card": {"label": _clean(p["product"])},
            "start": start.isoformat(), "ends": decide.isoformat(), "length": weeks, "n": n,
            "founder": _clean(p["founder"]),
+           "practice": bool(body.get("practice")),     # started from the sample notes: may use sample files and sign early
            "champion": {"name": _clean(p["champ"]), "role": _clean(p.get("champRole")).lower()},
            "budget_owner": {"name": _clean(p["buyer"]), "role": _clean(p.get("buyerRole")).lower()},
            "locked": {"date": today, "by": [_clean(body.get("signature") or p["founder"]), _clean(p["champ"])]},

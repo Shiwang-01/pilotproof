@@ -60,7 +60,7 @@ function renderList() {
   if (!list.find(p => p.id === ui.sel)) ui.sel = list[0] && list[0].id;
   $("#rows").innerHTML = list.map(p => `
     <li class="row" role="option" data-id="${p.id}" aria-selected="${p.id === ui.sel}">
-      <span class="nm"><b>${esc(p.startup)}</b> <span>at ${esc(p.partner)}</span><span class="wk">${p.ended ? "Ended" : p.decide ? "Decision day" : p.week ? `Week ${p.week} of ${p.len}` : `Starts ${fmt(p.start)}`}</span>${p.sample ? `<span class="smp">Sample</span>` : ""}</span>
+      <span class="nm"><b>${esc(p.startup)}</b> <span>at ${esc(p.partner)}</span><span class="wk">${p.ended ? "Ended" : p.decide ? "Decision day" : p.week ? `Week ${p.week} of ${p.len}` : `Starts ${fmt(p.start)}`}</span>${p.sample ? `<span class="smp">Sample</span>` : p.practice ? `<span class="smp">Practice</span>` : ""}</span>
       ${dots(p)}
       <span class="vd"><span class="stamp ${TONE[p.verdict]}-t" title="${MEANS[p.verdict]}">${p.verdict}</span></span>
       ${due(p)}

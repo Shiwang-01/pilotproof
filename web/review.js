@@ -309,7 +309,8 @@ function refresh() {
       $("#draftbody").textContent = r.draft;
       const missing = r.missing;
       $("#signbtn").disabled = missing.length > 0;
-      $("#blocker").textContent = missing.length ? "Before signing: " + missing.map(m => m[0].toLowerCase() + m.slice(1)).join(", ") + "." : "Ready. Your decisions, the update and the exact sources are locked when you sign.";
+      const later = missing.find(m => m.includes("Sign it after that")), rest = missing.filter(m => m !== later);
+      $("#blocker").textContent = later && !rest.length ? later : missing.length ? "Before signing: " + rest.map(m => m[0].toLowerCase() + m.slice(1)).join(", ") + "." + (later ? " " + later : "") : "Ready. Your decisions, the update and the exact sources are locked when you sign.";
       $("#blocker").classList.toggle("block", missing.length > 0);
     } catch (e) { if (version === previewVersion && !signed()) $("#blocker").textContent = e.message; }
   }, 180);
@@ -516,7 +517,7 @@ function render() {
   document.title = `${p.pilot.partner}, week ${p.week.n} – PilotProof`;
   document.body.classList.remove("signed");
   $("#resetdemo").hidden = !p.pilot.sample;
-  $(".foot span").textContent = (p.pilot.sample ? "Sample pilot, made-up data. " : "") + "“Mark as sent” only records the update. PilotProof never emails anyone.";
+  $(".foot span").textContent = (p.pilot.sample ? "Sample pilot, made-up data. " : p.pilot.practice ? "Practice pilot, started from the sample notes. Its weeks can be signed early with sample files. " : "") + "“Mark as sent” only records the update. PilotProof never emails anyone.";
   for (const k in state.flags) delete state.flags[k];
   state.decision = null; state.reason = "";
   renderHead(p); renderMain(p); renderRail(p);

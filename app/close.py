@@ -199,7 +199,7 @@ def summary(pid):
     if not blocker and ext and signed and max(signed) <= max(ext["page"].get("signed") or [0]):
         blocker = "Sign a new week after the extension before closing again."
     planned = pilot.get("planned") or pilot["weeks"]
-    return {"pilot": {k: pilot.get(k) for k in ("id", "startup", "partner", "product", "champion", "budget_owner", "locked", "ends", "founder", "sample", "status", "outcome")}
+    return {"pilot": {k: pilot.get(k) for k in ("id", "startup", "partner", "product", "champion", "budget_owner", "locked", "ends", "founder", "sample", "practice", "status", "outcome")}
                      | {"what": pilot.get("card", {}).get("label", "").replace(" · ", ", ") or pilot.get("product", ""),
                         "start": planned[0]["start"], "end": pilot["weeks"][-1]["end"] if pilot["weeks"] else planned[0]["end"]},
             "total": total, "reached": len(pilot["weeks"]), "signed": signed, "criteria": crit, "verdict": verdict, "weekly": weekly,

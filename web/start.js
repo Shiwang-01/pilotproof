@@ -190,6 +190,7 @@ function renderSources() {
   Object.keys(defs).forEach(k => { if (!want[k]) delete sources[k]; else sources[k] = Object.assign({ ...defs[k] }, sources[k] || {}, { crit: want[k] }); });
   $("#sources").innerHTML = Object.entries(sources).map(([k, s]) => srcHTML(k, s)).join("");
 }
+function isPractice() { return $("#notes").value.trim() === SAMPLE_NOTES.trim(); }
 function srcHTML(k, s) {
   const proves = s.crit === true ? "What the customer and the budget owner say" : s.crit.map(critLine).join("; ");
   if (!s.csv) return `<div class="srcbox" data-k="${k}"><div class="st"><h3>${s.title}</h3><span class="tag ok">Kickoff call added</span>
@@ -214,7 +215,7 @@ function srcHTML(k, s) {
   }
   return `<div class="srcbox" data-k="${k}"><div class="st"><h3>${s.title}</h3>${tag}
       <label class="ghost sm" style="margin-left:auto">${s.data ? "Replace file" : "Upload CSV"}<input type="file" accept=".csv,text/csv" hidden data-csv></label>
-      ${s.data ? "" : `<button class="ghost sm" type="button" data-sample>Use the sample file</button>`}</div>
+      ${s.data || !isPractice() ? "" : `<button class="ghost sm" type="button" data-sample>Use the sample file</button>`}</div>
       <p class="for">Proves: ${esc(proves)}</p>${body}</div>`;
 }
 function load(k, text, name) {
@@ -260,6 +261,7 @@ $("#lock").addEventListener("click", async () => {
   err(4, "");
   const kept = crits.filter(c => !c.gone), csvs = Object.entries(sources).filter(([, s]) => s.csv && s.text);
   const body = { pilot: { ...d, founder: sig }, criteria: kept, notes: $("#notes").value, champion_agreed: true, signature: sig,
+    practice: isPractice(),
     columns: Object.fromEntries(csvs.map(([k, s]) => [k, { file: s.name, ...s.m }])), files: csvs.map(([, s]) => ({ name: s.name, text: s.text })) };
   $("#lock").disabled = true;
   try {

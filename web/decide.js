@@ -229,6 +229,7 @@ function render() {
   if (!S.criteria.length) { location.replace(`/pilots.html?show=${encodeURIComponent(PID)}`); return; }
   document.title = `${S.pilot.partner}, decision day – PilotProof`;
   $("#loading").hidden = true; $("#close").hidden = false;
+  if (S.pilot.practice) $(".foot span").textContent = "Practice pilot, started from the sample notes. “Mark as sent” only records the note. PilotProof never emails anyone.";
   if (S.pilot.sample) $(".foot").replaceChildren(h("span", {}, "Sample pilot, made-up data. “Mark as sent” only records the note. PilotProof never emails anyone."),
     h("button", { class: "linkbtn", type: "button", onclick: async () => { await api(`/pilots/${encodeURIComponent(PID)}/reset`, {}); location.reload(); } }, "Start this sample over"));
   render();
