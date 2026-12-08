@@ -381,4 +381,4 @@ b.good{color:var(--good)} b.warn{color:var(--warn)} b.bad{color:var(--bad)}
 .tour li.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--blue);transform-origin:left;animation:tourbar var(--dwell,4.2s) linear forwards}
 .tour.paused li.on::after{animation-play-state:paused}
 @keyframes tourbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media (prefers-reduced-motion:reduce){.tour li.on::after{display:none}}
+@media (prefers-reduced-motion:reduce){.tour li.on::after{display:none} .cam-rig,.pin{transition:none}}

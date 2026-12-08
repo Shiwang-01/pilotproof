@@ -52,11 +52,13 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (i >= 0) { void steps[i].offsetWidth; steps[i].style.setProperty("--dwell", `${dwell}ms`); steps[i].classList.add("on"); }   // restart the progress line
     pins.forEach((p, j) => p.classList.toggle("on", j === i));
   }
-  /* loops 1, 2, 3, 1, ... while on screen; a click jumps and the loop carries on from there; hovering pauses it */
+  /* loops 1, 2, 3, 1, ... while on screen; a click jumps and the loop carries on from there.
+     Only pointing at the steps pauses it: a cursor resting on the laptop while scrolling must not stop the tour.
+     With reduced motion it still steps through, but the camera cuts instead of gliding. */
   function schedule(delay = DWELL) {
     clearTimeout(timer); timer = null;
     tour.classList.toggle("paused", hovering);
-    if (still || hovering || !visible) return;
+    if (hovering || !visible) return;
     timer = setTimeout(() => { go((cur + 1) % CAMS.length); schedule(); }, delay);
   }
   const pick = j => { go(j, DWELL * 2); schedule(DWELL * 2); };
@@ -65,10 +67,8 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     s.addEventListener("click", () => pick(j));
     s.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(j); } });
   });
-  for (const el of [sec.querySelector(".devices"), tour]) {
-    el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { hovering = true; schedule(); } });
-    el.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { hovering = false; if (cur >= 0) go(cur); schedule(); } });
-  }
+  tour.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { hovering = true; schedule(); } });
+  tour.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { hovering = false; if (cur >= 0) go(cur); schedule(); } });
   new IntersectionObserver(es => { visible = es[0].isIntersecting; schedule(cur < 0 ? 1800 : DWELL); }, { threshold: .4 }).observe(screen);
   addEventListener("resize", () => go(cur));
   go(-1);
