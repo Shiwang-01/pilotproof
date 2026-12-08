@@ -2,6 +2,8 @@
 
 **Did the pilot work? An agent for B2B founders running pilots with customers.**
 
+**Live demo:** https://pilotproof.onrender.com (free hosting: the first visit after a quiet spell takes about a minute to wake up, and work saved there resets when it does).
+
 Every week a founder rereads call notes, chases usage exports and writes a status email. At the end of the pilot they make the rollout call, often on a feeling: "the champion loves it" while usage is falling. PilotProof reads the week's calls, emails and exports and checks them against what the customer agreed at kickoff. It shows where what people **say** and what the data **shows** disagree. The founder decides each finding and signs. Nothing reaches the customer until they do.
 
 ## Run it
