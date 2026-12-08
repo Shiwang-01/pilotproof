@@ -140,8 +140,8 @@ An agent that judges a pilot has to be careful about what it claims. PilotProof 
 - **Hosting:** Render free plan. Storage: SQLite.
 
 **AI used to help build the project (declared, not used at runtime):**
-- **Claude (Anthropic), through Claude Code**, on a paid Claude subscription. Helped write and refactor code and tests, write the README and project text, and automate recording and editing the demo video.
-- **ChatGPT (OpenAI)**. Used as an outside code reviewer. Its suggested changes were reviewed by me before any were applied.
+- **Claude (Anthropic), through Claude Code**, plan: Claude Pro (paid subscription). Helped write and refactor code and tests, write the README and project text, and automate recording and editing the demo video.
+- **ChatGPT (OpenAI)**, free plan. Used as an outside code reviewer. Its suggested changes were reviewed by me before any were applied.
 - **Demo video tooling:** Playwright (open source) recorded the browser automatically. Remotion (free for individuals) edited it. The background music was generated in code, so there's nothing to license.
 - **Open-source libraries:** FastAPI, Uvicorn, httpx, python-dotenv, pytest.
 
