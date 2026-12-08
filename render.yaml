@@ -1,0 +1,13 @@
+# Render Blueprint: New > Blueprint > pick this repository > Apply. Free plan, built from the Dockerfile.
+services:
+  - type: web
+    name: pilotproof
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/pilots
+    autoDeploy: true
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
